@@ -3,18 +3,33 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement Parameters")]
-    public float TopSpeed = 3f;
-    public float Acceleration = 0.5f;
-    public float Deceleration = 0.5f;
-    public float DashDistance = 25f;
-    public float DashSpeed = 15f;
-    public int DashMax = 1;
+    public float TopSpeed = 10f;
+    public float Acceleration = 1f;
+    public float Deceleration = 2f;
 
     [Header("Jumping and Falling Parameters")]
     public float JumpHeight = 5f;
-    public float RisingGravity = -9.81f;
-    public float FallingGravity = -9.81f;
-    public int AirActions = 1;
+    public float RisingGravity = 50f;
+    public float FallingGravity = 80f;
+
+    [Header("Style Parameters")]
+    public int AirUses = 1;
+    
+
+    [Header("Dash Parameters")]
+    public float DashDistance = 15f;
+    public float DashSpeed = 60f;
+
+    [Header("Glide Parameters")]
+    public float GlideMaxDuration = 3f;
+    public float GlideGravity = 5f;
+
+    [Header("Wallrun Parameters")]
+    public float WallrunDuration = 1.5f;
+
+    [Header("Grapple Hook Parameters")]
+    public float GrappleParameterPlaceholder = 0f;
+
 
     [Header("Component References")]
     public CharacterController Controller;
@@ -35,14 +50,17 @@ public class PlayerController : MonoBehaviour
     public bool MoveInputActive {get; set;} = false;
     public Vector3 IncomingMovement {get; set;} = new Vector3();
     public bool JumpActive {get; set;} = false;
-    public bool DashActive {get; set;} = false;
-    public int DashCount {get; set;}
+    public int CurrentStyle {get; set;} = 0;
+    public bool StyleActionPressed {get; set;} = false;
+    public bool StyleActionHeld {get; set;} = false;
 
     // Movement-related variables
     public Vector3 HorizontalMovement {get; set;} = new Vector3();
     public float VerticalSpeed {get; set;} = 0f;
     public Vector3 AppliedMovement {get; set;} = new Vector3();
     public float CurrentSpeed {get; set;} = 0f;
+    public int DashCount {get; set;}
+    public float GlideTime {get; set;}
 
     // Functions
 
@@ -85,8 +103,17 @@ public class PlayerController : MonoBehaviour
         // NOTE: Input buffer is going to be handled by InputManager
         JumpActive = InputManager.inst.IsJumpPressed();
 
-        // Player dash input
-        DashActive = InputManager.inst.IsDashPressed();
+        // Handle style changes
+        int newStyle = InputManager.inst.GetStyleSwitchNumber();
+        if (newStyle != -1)
+        {
+            CurrentStyle = newStyle;
+            UIManager.inst.ChangeStyle(CurrentStyle);
+        }
+
+        // Style action input
+        StyleActionPressed = InputManager.inst.IsStyleActionPressed();
+        StyleActionHeld = InputManager.inst.IsStyleActionHeld();
     }
 
     public void ApplyMoves()
@@ -100,11 +127,16 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
+        Debug.Log("Starting");
         // Initialize unassigned variables
-        DashCount = DashMax;
+        DashCount = AirUses;
+        GlideTime = GlideMaxDuration;
+        CurrentStyle = 0;
+        UIManager.inst.ChangeStyle(CurrentStyle);
 
         _state = new PlayerFalling();
         _state.StateEnter(this);
+        Debug.Log("Started");
     }
 
     // Update

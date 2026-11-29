@@ -31,7 +31,7 @@ public class PlayerJumping : IPlayerState
         // Possible states to switch to:
         // Grounded, Falling
 
-        if (player.DashActive && player.DashCount >= 1)
+        if (player.CurrentStyle == 0 && player.StyleActionPressed && player.DashCount >= 1)
         {
             player.SwitchState(new PlayerDashing());
             return;

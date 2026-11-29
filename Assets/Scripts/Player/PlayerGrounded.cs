@@ -9,8 +9,9 @@ public class PlayerGrounded : IPlayerState
 
     public override void StateEnter(PlayerController player)
     {
-        // Reset player dashes
-        player.DashCount = player.DashMax;
+        // Reset all style uses
+        player.DashCount = player.AirUses;
+        player.GlideTime = player.GlideMaxDuration;
 
         // Set new substate
         if (player.MoveInputActive)
@@ -37,10 +38,22 @@ public class PlayerGrounded : IPlayerState
             return;
         }
 
-        if (player.DashActive && player.DashCount >= 1)
+        if (player.CurrentStyle == 0 && player.StyleActionPressed && player.DashCount >= 1)
         {
             player.SwitchState(new PlayerDashing());
             return;
+        }
+        if (player.CurrentStyle == 1 && player.StyleActionHeld && player.GlideTime > 0)
+        {
+            // Gliding, dont do any changes
+        }
+        if (player.CurrentStyle == 2)
+        {
+            // Grapple hook
+        }
+        if (player.CurrentStyle == 3)
+        {
+            // Wallrun
         }
 
         if (!player.Controller.isGrounded)
@@ -53,7 +66,7 @@ public class PlayerGrounded : IPlayerState
     public override void StateUpdate(PlayerController player)
     {
         // Apply gravity
-        player.VerticalSpeed = -player.FallingGravity;
+        player.VerticalSpeed = -1f;
     }
 
     public override void StateExit(PlayerController player)
