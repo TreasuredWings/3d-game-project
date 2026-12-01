@@ -66,7 +66,7 @@ public class PlayerGrounded : IPlayerState
     public override void StateUpdate(PlayerController player)
     {
         // Apply gravity
-        player.VerticalSpeed = -1f;
+        player.VerticalSpeed = -10f;
     }
 
     public override void StateExit(PlayerController player)

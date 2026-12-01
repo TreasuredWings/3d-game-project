@@ -19,6 +19,9 @@ public class PlayerFalling : IPlayerState
             player.SwitchSubState(new PlayerIdle());
         }
 
+        // Reset falling speed
+        player.VerticalSpeed = 0f;
+
         Debug.Log("PlayerFalling state entered");
     }
 

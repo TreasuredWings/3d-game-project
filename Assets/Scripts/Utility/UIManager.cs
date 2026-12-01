@@ -11,6 +11,7 @@ public class UIManager : MonoBehaviour
     public TextMeshProUGUI StyleIndicator;
     public TextMeshProUGUI StyleRank;
     public TextMeshProUGUI StylePoints;
+    public TextMeshProUGUI Speedometer;
 
     public void ChangeStyle(int newStyle)
     {
@@ -23,6 +24,11 @@ public class UIManager : MonoBehaviour
     {
         StylePoints.text = newPoints.ToString();
         StyleRank.text = newRank;
+    }
+
+    public void UpdateSpeedometer(float speed)
+    {
+        Speedometer.text = speed.ToString("F2");
     }
 
     void Awake()

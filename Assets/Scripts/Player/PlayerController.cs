@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
     public float JumpHeight = 5f;
     public float RisingGravity = 50f;
     public float FallingGravity = 80f;
+    public float AirDeceleration = 30f;
 
     [Header("Style Parameters")]
     public int AirUses = 1;
@@ -118,9 +119,11 @@ public class PlayerController : MonoBehaviour
 
     public void ApplyMoves()
     {
-        HorizontalMovement = transform.forward;
+        transform.forward = HorizontalMovement;
         AppliedMovement = (HorizontalMovement * CurrentSpeed) + (Vector3.up * VerticalSpeed);
         Controller.Move(AppliedMovement * Time.deltaTime);
+
+        UIManager.inst.UpdateSpeedometer(CurrentSpeed);
     }
 
     // MonoBehavior fuctions
