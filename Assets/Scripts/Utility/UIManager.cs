@@ -9,12 +9,20 @@ public class UIManager : MonoBehaviour
 
     [Header("Canvas Object References")]
     public TextMeshProUGUI StyleIndicator;
+    public TextMeshProUGUI StyleRank;
+    public TextMeshProUGUI StylePoints;
 
     public void ChangeStyle(int newStyle)
     {
         int styleNum = newStyle + 1;
         string newText = "Style " + styleNum.ToString() + ": " + StyleNames[newStyle];
         StyleIndicator.text = newText;
+    }
+
+    public void UpdateStyleMeter(int newPoints, string newRank)
+    {
+        StylePoints.text = newPoints.ToString();
+        StyleRank.text = newRank;
     }
 
     void Awake()
