@@ -23,6 +23,8 @@ public class Player : MonoBehaviour
     [Header("Action References")]
     public InputActionReference moveAction;
     public InputActionReference jumpAction;
+    public GrapplingHook grapplingHook;
+
 
     [Header("Debug Toggles")]
     public bool showTrail = false;
@@ -108,18 +110,34 @@ public class Player : MonoBehaviour
             }
         }
 
-        // Apply gravity
-        if (playerVelocity.y > 0)
+        // Apply gravity & inherit vertical grapple momentum
+        if (grapplingHook != null && grapplingHook.isGrappling)
         {
-            playerVelocity.y += risingGravity * Time.deltaTime;
+            playerVelocity.y = 0f;
+            airJumps = airJumpsReset;
         }
         else
         {
-            playerVelocity.y += fallingGravity * Time.deltaTime;
+            if (grapplingHook != null && grapplingHook.launchVelocity.y > 0f)
+            {
+                playerVelocity.y = grapplingHook.launchVelocity.y;
+                grapplingHook.launchVelocity.y = 0f; // Hand off vertical speed once
+            }
+
+            if (playerVelocity.y > 0)
+            {
+                playerVelocity.y += risingGravity * Time.deltaTime;
+            }
+            else
+            {
+                playerVelocity.y += fallingGravity * Time.deltaTime;
+            }
         }
 
         // Combine all movement
         Vector3 finalMove = (move * currentSpeed) + (playerVelocity.y * Vector3.up);
         controller.Move(finalMove * Time.deltaTime);
+
+
     }
 }
