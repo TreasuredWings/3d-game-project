@@ -1096,6 +1096,10 @@ PrefabInstance:
       propertyPath: GlideGravity
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: GrappleableLayer.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

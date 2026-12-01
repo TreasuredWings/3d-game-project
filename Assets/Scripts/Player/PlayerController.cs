@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
@@ -29,12 +30,20 @@ public class PlayerController : MonoBehaviour
     public float WallrunDuration = 1.5f;
 
     [Header("Grapple Hook Parameters")]
-    public float GrappleParameterPlaceholder = 0f;
+    public LayerMask GrappleableLayer;
+    public float GrappleMaxDistance = 50f;
+    public float GrappleSpeed = 35f;
+    public float GrappleStopDistance = 1.5f;
+    public float GrappleAimRadius = 0.5f;
+    public float MomentumCarryMultiplier = 1.0f;
+    public float MomentumDrag = 2.5f;
 
 
     [Header("Component References")]
     public CharacterController Controller;
     public Transform Camera;
+    public LineRenderer GrappleLine;
+
 
     // Private variables
 
@@ -54,6 +63,8 @@ public class PlayerController : MonoBehaviour
     public int CurrentStyle {get; set;} = 0;
     public bool StyleActionPressed {get; set;} = false;
     public bool StyleActionHeld {get; set;} = false;
+    public bool GrapplePressed {get; set;} = false;
+    public bool GrappleHeld {get; set;} = false;
 
     // Movement-related variables
     public Vector3 HorizontalMovement {get; set;} = new Vector3();
@@ -62,6 +73,7 @@ public class PlayerController : MonoBehaviour
     public float CurrentSpeed {get; set;} = 0f;
     public int DashCount {get; set;}
     public float GlideTime {get; set;}
+    public Vector3 LaunchVelocity {get; set;} = Vector3.zero;
 
     // Functions
 
@@ -84,6 +96,16 @@ public class PlayerController : MonoBehaviour
         {
             _subState.StateEnter(this);
         }
+    }
+
+    public bool TryStartGrapple()
+    {
+        if (Physics.SphereCast(Camera.position, GrappleAimRadius, Camera.forward, out RaycastHit hit, GrappleMaxDistance, GrappleableLayer, QueryTriggerInteraction.Collide))
+        {
+            SwitchState(new PlayerGrappling(hit.collider.bounds.center));
+            return true;
+        }
+        return false;
     }
 
     public void HandleInput()
@@ -115,13 +137,31 @@ public class PlayerController : MonoBehaviour
         // Style action input
         StyleActionPressed = InputManager.inst.IsStyleActionPressed();
         StyleActionHeld = InputManager.inst.IsStyleActionHeld();
+
+        // Grapple hook input
+        GrapplePressed = Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame;
+        GrappleHeld = Mouse.current != null && Mouse.current.rightButton.isPressed;
     }
 
     public void ApplyMoves()
     {
-        transform.forward = HorizontalMovement;
-        AppliedMovement = (HorizontalMovement * CurrentSpeed) + (Vector3.up * VerticalSpeed);
+        if (HorizontalMovement != Vector3.zero)
+        {
+            transform.forward = HorizontalMovement;
+        }
+
+        Vector3 horizontalMomentum = new Vector3(LaunchVelocity.x, 0f, LaunchVelocity.z);
+        AppliedMovement = (HorizontalMovement * CurrentSpeed) + horizontalMomentum + (Vector3.up * VerticalSpeed);
         Controller.Move(AppliedMovement * Time.deltaTime);
+
+        if (LaunchVelocity.magnitude > 0.1f)
+        {
+            LaunchVelocity = Vector3.Lerp(LaunchVelocity, Vector3.zero, MomentumDrag * Time.deltaTime);
+        }
+        else
+        {
+            LaunchVelocity = Vector3.zero;
+        }
 
         UIManager.inst.UpdateSpeedometer(CurrentSpeed);
     }
@@ -137,6 +177,11 @@ public class PlayerController : MonoBehaviour
         CurrentStyle = 0;
         UIManager.inst.ChangeStyle(CurrentStyle);
 
+        if (GrappleLine != null)
+        {
+            GrappleLine.positionCount = 0;
+        }
+
         _state = new PlayerFalling();
         _state.StateEnter(this);
         Debug.Log("Started");
@@ -149,6 +194,12 @@ public class PlayerController : MonoBehaviour
     {
         // Process inputs from the player
         HandleInput();
+
+        // Trigger grapple from any state when pressed
+        if (GrapplePressed && !(_state is PlayerGrappling))
+        {
+            TryStartGrapple();
+        }
 
         // Check for any needed state transitions based on player input
         _state.StateCheck(this);
