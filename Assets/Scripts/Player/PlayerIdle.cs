@@ -26,9 +26,15 @@ public class PlayerIdle : IPlayerState
 
     public override void StateUpdate(PlayerController player)
     {
-        // Apply deceleration to speed
-        player.CurrentSpeed -= player.Deceleration;
-        player.CurrentSpeed = Mathf.Clamp(player.CurrentSpeed, 0, player.TopSpeed);
+        // By default, apply deceleration to speed
+        float _appliedAccel = -player.Deceleration;
+        // If the player is in the air, do not decelerate them
+        if (!player.Controller.isGrounded)
+        {
+            _appliedAccel = 0;
+        }
+        player.CurrentSpeed += _appliedAccel * Time.deltaTime;
+        player.CurrentSpeed = Mathf.Max(player.CurrentSpeed, 0f);
     }
 
     public override void StateExit(PlayerController player)

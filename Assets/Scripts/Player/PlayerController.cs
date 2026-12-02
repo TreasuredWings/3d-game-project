@@ -1,24 +1,48 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement Parameters")]
-    public float TopSpeed = 3f;
-    public float Acceleration = 0.5f;
-    public float Deceleration = 0.5f;
-    public float DashDistance = 25f;
-    public float DashSpeed = 15f;
-    public int DashMax = 1;
+    public float TopSpeed = 10f;
+    public float Acceleration = 1f;
+    public float Deceleration = 2f;
 
     [Header("Jumping and Falling Parameters")]
     public float JumpHeight = 5f;
-    public float RisingGravity = -9.81f;
-    public float FallingGravity = -9.81f;
-    public int AirActions = 1;
+    public float RisingGravity = 50f;
+    public float FallingGravity = 80f;
+    public float AirDeceleration = 30f;
+
+    [Header("Style Parameters")]
+    public int AirUses = 1;
+
+    [Header("Dash Parameters")]
+    public float DashDistance = 15f;
+    public float DashSpeed = 60f;
+
+    [Header("Glide Parameters")]
+    public float GlideMaxDuration = 3f;
+    public float GlideGravity = 5f;
+
+    [Header("Wallrun Parameters")]
+    public float WallrunDuration = 1.5f;
+
+    [Header("Grapple Hook Parameters")]
+    public LayerMask GrappleableLayer;
+    public float GrappleMaxDistance = 50f;
+    public float GrappleSpeed = 35f;
+    public float GrappleStopDistance = 1.5f;
+    public float GrappleAimRadius = 0.5f;
+    public float MomentumCarryMultiplier = 1.0f;
+    public float MomentumDrag = 2.5f;
+
 
     [Header("Component References")]
     public CharacterController Controller;
     public Transform Camera;
+    public LineRenderer GrappleLine;
+
 
     // Private variables
 
@@ -35,14 +59,19 @@ public class PlayerController : MonoBehaviour
     public bool MoveInputActive {get; set;} = false;
     public Vector3 IncomingMovement {get; set;} = new Vector3();
     public bool JumpActive {get; set;} = false;
-    public bool DashActive {get; set;} = false;
-    public int DashCount {get; set;}
+    public int CurrentStyle {get; set;} = 0;
+    public bool StyleActionPressed {get; set;} = false;
+    public bool StyleActionHeld {get; set;} = false;
 
     // Movement-related variables
     public Vector3 HorizontalMovement {get; set;} = new Vector3();
     public float VerticalSpeed {get; set;} = 0f;
     public Vector3 AppliedMovement {get; set;} = new Vector3();
     public float CurrentSpeed {get; set;} = 0f;
+    public int DashCount {get; set;}
+    public float GlideTime {get; set;}
+    public int GrappleCount {get; set;}
+    public Vector3 LaunchVelocity {get; set;} = Vector3.zero;
 
     // Functions
 
@@ -67,6 +96,22 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public void RefreshAirUses()
+    {
+        DashCount = AirUses;
+        GlideTime = GlideMaxDuration;
+        GrappleCount = AirUses;
+    }
+
+    public Vector3 TryStartGrapple()
+    {
+        if (Physics.SphereCast(Camera.position, GrappleAimRadius, Camera.forward, out RaycastHit hit, GrappleMaxDistance, GrappleableLayer, QueryTriggerInteraction.Collide))
+        {
+            return hit.collider.bounds.center;
+        }
+        return Vector3.zero;
+    }
+
     public void HandleInput()
     {
         // Player movement input
@@ -85,26 +130,61 @@ public class PlayerController : MonoBehaviour
         // NOTE: Input buffer is going to be handled by InputManager
         JumpActive = InputManager.inst.IsJumpPressed();
 
-        // Player dash input
-        DashActive = InputManager.inst.IsDashPressed();
+        // Handle style changes
+        int newStyle = InputManager.inst.GetStyleSwitchNumber();
+        if (newStyle != -1)
+        {
+            CurrentStyle = newStyle;
+            UIManager.inst.ChangeStyle(CurrentStyle);
+        }
+
+        // Style action input
+        StyleActionPressed = InputManager.inst.IsStyleActionPressed();
+        StyleActionHeld = InputManager.inst.IsStyleActionHeld();
     }
 
     public void ApplyMoves()
     {
-        HorizontalMovement = transform.forward;
-        AppliedMovement = (HorizontalMovement * CurrentSpeed) + (Vector3.up * VerticalSpeed);
+        if (HorizontalMovement != Vector3.zero)
+        {
+            transform.forward = HorizontalMovement;
+        }
+
+        Vector3 horizontalMomentum = new Vector3(LaunchVelocity.x, 0f, LaunchVelocity.z);
+        AppliedMovement = (HorizontalMovement * CurrentSpeed) + horizontalMomentum + (Vector3.up * VerticalSpeed);
         Controller.Move(AppliedMovement * Time.deltaTime);
+
+        if (LaunchVelocity.magnitude > 0.1f)
+        {
+            LaunchVelocity = Vector3.Lerp(LaunchVelocity, Vector3.zero, MomentumDrag * Time.deltaTime);
+        }
+        else
+        {
+            LaunchVelocity = Vector3.zero;
+        }
+
+        UIManager.inst.UpdateSpeedometer(CurrentSpeed);
     }
 
     // MonoBehavior fuctions
 
     void Start()
     {
+        Debug.Log("Starting");
         // Initialize unassigned variables
-        DashCount = DashMax;
+        RefreshAirUses();
+
+        CurrentStyle = 0;
+        UIManager.inst.ChangeStyle(CurrentStyle);
+
+        if (GrappleLine != null)
+        {
+            GrappleLine.positionCount = 0;
+        }
 
         _state = new PlayerFalling();
         _state.StateEnter(this);
+        Debug.Log("Started");
     }
 
     // Update

@@ -9,7 +9,8 @@ public class InputManager : MonoBehaviour
     public InputActionReference LookAction;
     public InputActionReference MoveAction;
     public InputActionReference JumpAction;
-    public InputActionReference DashAction;
+    public InputActionReference StyleAction;
+    public InputActionReference[] StyleSwitch;
 
     public bool IsMoving()
     {
@@ -48,9 +49,26 @@ public class InputManager : MonoBehaviour
         return JumpAction.action.triggered;
     }
 
-    public bool IsDashPressed()
+    public bool IsStyleActionPressed()
     {
-        return DashAction.action.triggered;
+        return StyleAction.action.triggered;
+    }
+
+    public bool IsStyleActionHeld()
+    {
+        return StyleAction.action.IsPressed();
+    }
+
+    public int GetStyleSwitchNumber()
+    {
+        for (int i = 0; i < StyleSwitch.Length; i++)
+        {
+            if (StyleSwitch[i].action.triggered)
+            {
+                return i;
+            }
+        }
+        return -1;
     }
 
     void Start()
