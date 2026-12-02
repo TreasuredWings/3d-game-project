@@ -13,9 +13,14 @@ public class PlayerController : MonoBehaviour
     public float RisingGravity = 50f;
     public float FallingGravity = 80f;
     public float AirDeceleration = 30f;
+    public float TerminalVelocity = 80f;
 
     [Header("Style Parameters")]
     public int AirUses = 1;
+
+    [Header("Super Jump Parameters")]
+    public float SuperJumpHeight = 20f;
+    public float SuperJumpSpeedReduction = 0.5f;
 
     [Header("Dash Parameters")]
     public float DashDistance = 15f;
@@ -25,8 +30,9 @@ public class PlayerController : MonoBehaviour
     public float GlideMaxDuration = 3f;
     public float GlideGravity = 5f;
 
-    [Header("Wallrun Parameters")]
-    public float WallrunDuration = 1.5f;
+    [Header("Stomp Parameters")]
+    public float StompSpeed = 100f;
+    public bool StompCancel = false;
 
     [Header("Grapple Hook Parameters")]
     public LayerMask GrappleableLayer;
@@ -68,7 +74,10 @@ public class PlayerController : MonoBehaviour
     public float VerticalSpeed {get; set;} = 0f;
     public Vector3 AppliedMovement {get; set;} = new Vector3();
     public float CurrentSpeed {get; set;} = 0f;
+    public float SpeedModifier {get; set;} = 1f;
+    public int SuperJumpCount {get; set;}
     public int DashCount {get; set;}
+    public int StompCount {get; set;}
     public float GlideTime {get; set;}
     public int GrappleCount {get; set;}
     public Vector3 LaunchVelocity {get; set;} = Vector3.zero;
@@ -98,7 +107,9 @@ public class PlayerController : MonoBehaviour
 
     public void RefreshAirUses()
     {
+        SuperJumpCount = AirUses;
         DashCount = AirUses;
+        StompCount = AirUses;
         GlideTime = GlideMaxDuration;
         GrappleCount = AirUses;
     }
@@ -151,7 +162,7 @@ public class PlayerController : MonoBehaviour
         }
 
         Vector3 horizontalMomentum = new Vector3(LaunchVelocity.x, 0f, LaunchVelocity.z);
-        AppliedMovement = (HorizontalMovement * CurrentSpeed) + horizontalMomentum + (Vector3.up * VerticalSpeed);
+        AppliedMovement = ( HorizontalMovement * CurrentSpeed ) + horizontalMomentum + ( Vector3.up * VerticalSpeed );
         Controller.Move(AppliedMovement * Time.deltaTime);
 
         if (LaunchVelocity.magnitude > 0.1f)

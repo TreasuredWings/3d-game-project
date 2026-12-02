@@ -412,14 +412,18 @@ MonoBehaviour:
   Deceleration: 60
   JumpHeight: 5
   RisingGravity: 50
-  FallingGravity: 80
+  FallingGravity: 75
   AirDeceleration: 30
+  TerminalVelocity: 75
   AirUses: 1
-  DashDistance: 5
-  DashSpeed: 40
+  SuperJumpHeight: 15
+  SuperJumpSpeedReduction: 1
+  DashDistance: 15
+  DashSpeed: 60
   GlideMaxDuration: 3
   GlideGravity: 5
-  WallrunDuration: 1.5
+  StompSpeed: 150
+  StompCancel: 0
   GrappleableLayer:
     serializedVersion: 2
     m_Bits: 64

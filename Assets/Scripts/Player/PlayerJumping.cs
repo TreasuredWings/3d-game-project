@@ -31,13 +31,24 @@ public class PlayerJumping : IPlayerState
         // Possible states to switch to:
         // Grounded, Falling
 
-        if (player.CurrentStyle == 0 && player.StyleActionPressed && player.DashCount >= 1)
+        if (player.CurrentStyle == 0 && player.StyleActionHeld && player.SuperJumpCount > 0)
+        {
+            // Super jump
+            player.SwitchState(new PlayerSuperJumping());
+            return;
+        }
+        if (player.CurrentStyle == 1 && player.StyleActionPressed && player.DashCount > 0)
         {
             player.SwitchState(new PlayerDashing());
             return;
         }
-
-        if (player.CurrentStyle == 2 && player.StyleActionPressed && player.GrappleCount > 0)
+        if (player.CurrentStyle == 2 && player.StyleActionPressed && player.StompCount > 0)
+        {
+            // Stomp
+            player.SwitchState(new PlayerStomping());
+            return;
+        }
+        if (player.CurrentStyle == 3 && player.StyleActionPressed && player.GrappleCount > 0)
         {
             // Grapple hook
             Vector3 hitVector = player.TryStartGrapple();

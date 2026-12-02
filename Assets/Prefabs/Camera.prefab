@@ -140,5 +140,5 @@ MonoBehaviour:
   target: {fileID: 0}
   lookSpeed: 250
   Offset: {x: 0, y: 1, z: 0}
-  verticalLowerBoundAngle: -30
+  verticalLowerBoundAngle: -80
   verticalUpperBoundAngle: 80
