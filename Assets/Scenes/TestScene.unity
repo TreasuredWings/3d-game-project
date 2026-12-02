@@ -828,6 +828,18 @@ PrefabInstance:
       propertyPath: Camera
       value: 
       objectReference: {fileID: 1597658507}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: DashMax
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: DashSpeed
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: DashDistance
+      value: 15
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
