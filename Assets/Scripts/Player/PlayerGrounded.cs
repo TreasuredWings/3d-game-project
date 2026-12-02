@@ -10,8 +10,7 @@ public class PlayerGrounded : IPlayerState
     public override void StateEnter(PlayerController player)
     {
         // Reset all style uses
-        player.DashCount = player.AirUses;
-        player.GlideTime = player.GlideMaxDuration;
+        player.RefreshAirUses();
 
         // Set new substate
         if (player.MoveInputActive)
@@ -47,9 +46,15 @@ public class PlayerGrounded : IPlayerState
         {
             // Gliding, dont do any changes
         }
-        if (player.CurrentStyle == 2)
+        if (player.CurrentStyle == 2 && player.StyleActionPressed && player.GrappleCount > 0)
         {
             // Grapple hook
+            Vector3 hitVector = player.TryStartGrapple();
+            if (!Equals(hitVector, Vector3.zero))
+            {
+                player.SwitchState(new PlayerGrappling(hitVector));
+                return;
+            }
         }
         if (player.CurrentStyle == 3)
         {

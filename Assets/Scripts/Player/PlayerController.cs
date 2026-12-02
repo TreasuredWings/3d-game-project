@@ -16,7 +16,6 @@ public class PlayerController : MonoBehaviour
 
     [Header("Style Parameters")]
     public int AirUses = 1;
-    
 
     [Header("Dash Parameters")]
     public float DashDistance = 15f;
@@ -63,8 +62,6 @@ public class PlayerController : MonoBehaviour
     public int CurrentStyle {get; set;} = 0;
     public bool StyleActionPressed {get; set;} = false;
     public bool StyleActionHeld {get; set;} = false;
-    public bool GrapplePressed {get; set;} = false;
-    public bool GrappleHeld {get; set;} = false;
 
     // Movement-related variables
     public Vector3 HorizontalMovement {get; set;} = new Vector3();
@@ -73,6 +70,7 @@ public class PlayerController : MonoBehaviour
     public float CurrentSpeed {get; set;} = 0f;
     public int DashCount {get; set;}
     public float GlideTime {get; set;}
+    public int GrappleCount {get; set;}
     public Vector3 LaunchVelocity {get; set;} = Vector3.zero;
 
     // Functions
@@ -98,14 +96,20 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    public bool TryStartGrapple()
+    public void RefreshAirUses()
+    {
+        DashCount = AirUses;
+        GlideTime = GlideMaxDuration;
+        GrappleCount = AirUses;
+    }
+
+    public Vector3 TryStartGrapple()
     {
         if (Physics.SphereCast(Camera.position, GrappleAimRadius, Camera.forward, out RaycastHit hit, GrappleMaxDistance, GrappleableLayer, QueryTriggerInteraction.Collide))
         {
-            SwitchState(new PlayerGrappling(hit.collider.bounds.center));
-            return true;
+            return hit.collider.bounds.center;
         }
-        return false;
+        return Vector3.zero;
     }
 
     public void HandleInput()
@@ -137,10 +141,6 @@ public class PlayerController : MonoBehaviour
         // Style action input
         StyleActionPressed = InputManager.inst.IsStyleActionPressed();
         StyleActionHeld = InputManager.inst.IsStyleActionHeld();
-
-        // Grapple hook input
-        GrapplePressed = Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame;
-        GrappleHeld = Mouse.current != null && Mouse.current.rightButton.isPressed;
     }
 
     public void ApplyMoves()
@@ -172,8 +172,8 @@ public class PlayerController : MonoBehaviour
     {
         Debug.Log("Starting");
         // Initialize unassigned variables
-        DashCount = AirUses;
-        GlideTime = GlideMaxDuration;
+        RefreshAirUses();
+
         CurrentStyle = 0;
         UIManager.inst.ChangeStyle(CurrentStyle);
 
@@ -194,12 +194,6 @@ public class PlayerController : MonoBehaviour
     {
         // Process inputs from the player
         HandleInput();
-
-        // Trigger grapple from any state when pressed
-        if (GrapplePressed && !(_state is PlayerGrappling))
-        {
-            TryStartGrapple();
-        }
 
         // Check for any needed state transitions based on player input
         _state.StateCheck(this);

@@ -42,6 +42,16 @@ public class PlayerFalling : IPlayerState
             player.SwitchState(new PlayerGliding());
             return;
         }
+        if (player.CurrentStyle == 2 && player.StyleActionPressed && player.GrappleCount > 0)
+        {
+            // Grapple hook
+            Vector3 hitVector = player.TryStartGrapple();
+            if (!Equals(hitVector, Vector3.zero))
+            {
+                player.SwitchState(new PlayerGrappling(hitVector));
+                return;
+            }
+        }
 
         if (player.Controller.isGrounded)
         {
