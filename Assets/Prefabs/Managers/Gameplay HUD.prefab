@@ -288,7 +288,7 @@ GameObject:
   - component: {fileID: 3515121464727742751}
   - component: {fileID: 3209772412992069750}
   m_Layer: 5
-  m_Name: UI Canvas
+  m_Name: Gameplay HUD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

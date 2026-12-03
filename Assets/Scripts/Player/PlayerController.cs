@@ -16,7 +16,9 @@ public class PlayerController : MonoBehaviour
     public float TerminalVelocity = 80f;
 
     [Header("Style Parameters")]
+    public bool[] UsableStyles = {true, true, true, true};
     public int AirUses = 1;
+    public bool RefreshOnGround = true;
 
     [Header("Super Jump Parameters")]
     public float SuperJumpHeight = 20f;
@@ -32,7 +34,6 @@ public class PlayerController : MonoBehaviour
 
     [Header("Stomp Parameters")]
     public float StompSpeed = 100f;
-    public bool StompCancel = false;
 
     [Header("Grapple Hook Parameters")]
     public LayerMask GrappleableLayer;
@@ -146,7 +147,6 @@ public class PlayerController : MonoBehaviour
         if (newStyle != -1)
         {
             CurrentStyle = newStyle;
-            UIManager.inst.ChangeStyle(CurrentStyle);
         }
 
         // Style action input
@@ -173,20 +173,24 @@ public class PlayerController : MonoBehaviour
         {
             LaunchVelocity = Vector3.zero;
         }
-
-        UIManager.inst.UpdateSpeedometer(CurrentSpeed);
     }
 
     // MonoBehavior fuctions
 
     void Start()
     {
-        Debug.Log("Starting");
         // Initialize unassigned variables
         RefreshAirUses();
 
-        CurrentStyle = 0;
-        UIManager.inst.ChangeStyle(CurrentStyle);
+        CurrentStyle = -1;
+        for (int i = 0; i < UsableStyles.Length; i++)
+        {
+            if (UsableStyles[i])
+            {
+                CurrentStyle = i;
+                break;
+            }
+        }
 
         if (GrappleLine != null)
         {
@@ -195,7 +199,6 @@ public class PlayerController : MonoBehaviour
 
         _state = new PlayerFalling();
         _state.StateEnter(this);
-        Debug.Log("Started");
     }
 
     // Update

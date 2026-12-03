@@ -21,8 +21,6 @@ public class PlayerFalling : IPlayerState
 
         // Reset falling speed
         player.VerticalSpeed = 0f;
-
-        Debug.Log("PlayerFalling state entered");
     }
 
     public override void StateCheck(PlayerController player)

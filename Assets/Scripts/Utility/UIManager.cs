@@ -8,15 +8,28 @@ public class UIManager : MonoBehaviour
     public string[] StyleNames;
 
     [Header("Canvas Object References")]
+    public PlayerController Player;
     public TextMeshProUGUI StyleIndicator;
     public TextMeshProUGUI StyleRank;
     public TextMeshProUGUI StylePoints;
     public TextMeshProUGUI Speedometer;
 
+    // Private variables
+    private int _displayedStyle = -1;
+
     public void ChangeStyle(int newStyle)
     {
-        int styleNum = newStyle + 1;
-        string newText = "Style " + styleNum.ToString() + ": " + StyleNames[newStyle];
+        _displayedStyle = newStyle;
+        int styleNum = _displayedStyle + 1;
+        string newText = "Style " + styleNum.ToString() + ": ";
+        if (_displayedStyle != -1)
+        {
+            newText += StyleNames[_displayedStyle];
+        }
+        else
+        {
+            newText += "None";
+        }
         StyleIndicator.text = newText;
     }
 
@@ -39,6 +52,11 @@ public class UIManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (Player.CurrentStyle != _displayedStyle)
+        {
+            ChangeStyle(Player.CurrentStyle);
+        }
+
+        UpdateSpeedometer(Player.CurrentSpeed);
     }
 }

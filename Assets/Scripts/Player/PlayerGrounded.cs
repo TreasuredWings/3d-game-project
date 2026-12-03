@@ -10,7 +10,10 @@ public class PlayerGrounded : IPlayerState
     public override void StateEnter(PlayerController player)
     {
         // Reset all style uses
-        player.RefreshAirUses();
+        if (player.RefreshOnGround)
+        {
+            player.RefreshAirUses();
+        }
 
         // Set new substate
         if (player.MoveInputActive)
@@ -21,8 +24,6 @@ public class PlayerGrounded : IPlayerState
         {
             player.SwitchSubState(new PlayerIdle());
         }
-        
-        Debug.Log("PlayerGrounded state entered");
     }
 
     public override void StateCheck(PlayerController player)
@@ -37,7 +38,7 @@ public class PlayerGrounded : IPlayerState
             return;
         }
 
-        if (player.CurrentStyle == 0 && player.StyleActionHeld && player.SuperJumpCount > 0)
+        if (player.CurrentStyle == 0 && player.StyleActionPressed && player.SuperJumpCount > 0)
         {
             // Super jump
             player.SwitchState(new PlayerSuperJumping());
