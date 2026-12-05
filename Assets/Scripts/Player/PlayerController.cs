@@ -60,6 +60,7 @@ public class PlayerController : MonoBehaviour
 
     private IPlayerState _state;
     private IPlayerState _subState;
+    private PlayerHealth _healthRef;
 
     // Getters and setters
 
@@ -87,6 +88,9 @@ public class PlayerController : MonoBehaviour
     public float GlideTime {get; set;}
     public int GrappleCount {get; set;}
     public Vector3 LaunchVelocity {get; set;} = Vector3.zero;
+    
+    // Other public variables
+    public int Health {get; private set;}
 
     // Functions
 
@@ -180,6 +184,11 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public void ResetHorizontalSpeed()
+    {
+        CurrentSpeed = Mathf.Clamp(CurrentSpeed, 0f, TopSpeed);
+    }
+
     public void SignalScoreAction(ScoringActions action)
     {
         ScoreAction.Invoke(action);
@@ -224,6 +233,12 @@ public class PlayerController : MonoBehaviour
         RefreshAirUses();
         _state = new PlayerInactive();
         _state.StateEnter(this);
+
+        _healthRef = GetComponent<PlayerHealth>();
+        if (_healthRef == null)
+        {
+            Debug.LogWarning("Warning: PlayerController could not find a PlayerHealth script. Player is now immune.");
+        }
     }
 
     // Update

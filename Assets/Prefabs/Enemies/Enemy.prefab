@@ -131,6 +131,22 @@ MonoBehaviour:
   deathEffectPrefab: {fileID: 6815545178319872796, guid: b4209963b079e7d49b654450d9bfe6ab, type: 3}
   shootInterval: 2
   projectileSpeed: 15
+  detectionRange: 25
+  Defeated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 836491354875290763, guid: 412dbba5b39a91d468fd7101a57482d9, type: 3}
+        m_TargetAssemblyTypeName: StyleGrader, Assembly-CSharp
+        m_MethodName: ActionPerformed
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!54 &6584285333514958948
 Rigidbody:
   m_ObjectHideFlags: 0

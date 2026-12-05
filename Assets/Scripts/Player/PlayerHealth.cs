@@ -40,6 +40,7 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    // NOTE: This respawn script will likely be replaced with the LevelManager's respawn script.
     void Respawn()
     {
         CharacterController controller =

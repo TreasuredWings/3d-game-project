@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class EnemyController : MonoBehaviour
 {
@@ -11,6 +12,8 @@ public class EnemyController : MonoBehaviour
     public float shootInterval = 2f;
     public float projectileSpeed = 15f;
     public float detectionRange = 25f;
+
+    public UnityEvent<ScoringActions> Defeated;
 
     private float timer;
     private bool isDead;
@@ -97,8 +100,7 @@ public class EnemyController : MonoBehaviour
 
         if (playerController == null) return;
 
-        if (playerController.State is PlayerDashing ||
-            playerController.SubState is PlayerDashing)
+        if (playerController.State is PlayerDashing)
         {
             // Prevent duplicate death effects
             isDead = true;
@@ -110,8 +112,11 @@ public class EnemyController : MonoBehaviour
                     transform.position, Quaternion.identity);
             }
 
-            // Restore the player's abilities and remove the enemy
+            // Restore the player's abilities, make the player jump, and remove the enemy
             playerController.RefreshAirUses();
+            playerController.SwitchState(new PlayerJumping());
+            playerController.ResetHorizontalSpeed();
+            Defeated.Invoke(ScoringActions.Kill);
             Destroy(gameObject);
         }
     }
