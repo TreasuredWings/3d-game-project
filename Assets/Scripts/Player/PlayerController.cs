@@ -175,9 +175,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // MonoBehavior fuctions
-
-    void Start()
+    public void EnablePlayer()
     {
         // Initialize unassigned variables
         RefreshAirUses();
@@ -197,7 +195,19 @@ public class PlayerController : MonoBehaviour
             GrappleLine.positionCount = 0;
         }
 
-        _state = new PlayerFalling();
+        SwitchState(new PlayerFalling());
+    }
+
+    public void DisablePlayer()
+    {
+        SwitchState(new PlayerInactive());
+    }
+
+    // MonoBehavior fuctions
+    void Awake()
+    {
+        RefreshAirUses();
+        _state = new PlayerInactive();
         _state.StateEnter(this);
     }
 
@@ -225,5 +235,15 @@ public class PlayerController : MonoBehaviour
 
         // Finalize movement and apply it
         ApplyMoves();
+    }
+
+    void LateUpdate()
+    {
+        // If the player is below y = 0, they must die
+        if (transform.position.y < 0)
+        {
+            // TODO: Instead of restarting the level, show the fail screen and let the player's click restart the level
+            LevelManager.inst.RestartLevel();
+        }
     }
 }

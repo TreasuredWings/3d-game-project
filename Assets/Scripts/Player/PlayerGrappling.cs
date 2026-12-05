@@ -24,6 +24,8 @@ public class PlayerGrappling : IPlayerState
         {
             player.GrappleLine.positionCount = 2;
         }
+
+        StyleGrader.inst.ActionPerformed(ScoringActions.Grapple);
     }
 
     public override void StateCheck(PlayerController player)
@@ -53,6 +55,8 @@ public class PlayerGrappling : IPlayerState
             player.GrappleLine.SetPosition(0, player.transform.position);
             player.GrappleLine.SetPosition(1, _grapplePoint);
         }
+
+        StyleGrader.inst.PointsPerSecond(ScoringActions.Grapple);
     }
 
     public override void StateExit(PlayerController player)

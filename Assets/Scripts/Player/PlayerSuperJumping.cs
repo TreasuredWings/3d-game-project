@@ -24,7 +24,7 @@ public class PlayerSuperJumping : IPlayerState
 
         player.SuperJumpCount--;
 
-        Debug.Log("PlayerJumping state entered");
+        StyleGrader.inst.ActionPerformed(ScoringActions.Ascend);
     }
 
     public override void StateCheck(PlayerController player)
@@ -72,6 +72,8 @@ public class PlayerSuperJumping : IPlayerState
     {
         // Apply gravity
         player.VerticalSpeed += -player.RisingGravity * Time.deltaTime;
+
+        StyleGrader.inst.PointsPerSecond(ScoringActions.Ascend);
     }
 
     public override void StateExit(PlayerController player)

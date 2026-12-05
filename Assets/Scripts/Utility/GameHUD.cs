@@ -1,21 +1,25 @@
 using UnityEngine;
 using TMPro;
+using System;
 
-public class UIManager : MonoBehaviour
+public class GameHUD : MonoBehaviour
 {
-    public static UIManager inst;
-
     public string[] StyleNames;
 
     [Header("Canvas Object References")]
-    public PlayerController Player;
     public TextMeshProUGUI StyleIndicator;
+    public TextMeshProUGUI TimeRank;
+    public TextMeshProUGUI TimeDisplay;
     public TextMeshProUGUI StyleRank;
     public TextMeshProUGUI StylePoints;
     public TextMeshProUGUI Speedometer;
 
+    [Header("Other Object References")]
+    public PlayerController Player;
+
     // Private variables
     private int _displayedStyle = -1;
+    private char[] _ranks = {'D','C','B','A','S'};
 
     public void ChangeStyle(int newStyle)
     {
@@ -33,10 +37,10 @@ public class UIManager : MonoBehaviour
         StyleIndicator.text = newText;
     }
 
-    public void UpdateStyleMeter(int newPoints, string newRank)
+    public void UpdateStyleDisplay(int newPoints, int newRank)
     {
         StylePoints.text = newPoints.ToString();
-        StyleRank.text = newRank;
+        StyleRank.text = _ranks[newRank].ToString();
     }
 
     public void UpdateSpeedometer(float speed)
@@ -44,9 +48,10 @@ public class UIManager : MonoBehaviour
         Speedometer.text = speed.ToString("F2");
     }
 
-    void Awake()
+    public void UpdateTimeDisplay(TimeSpan newTime, int newRank)
     {
-        inst = this;
+        TimeDisplay.text = newTime.ToString(@"mm\:ss\.fff");
+        TimeRank.text = _ranks[newRank].ToString();
     }
 
     // Update is called once per frame
@@ -56,7 +61,10 @@ public class UIManager : MonoBehaviour
         {
             ChangeStyle(Player.CurrentStyle);
         }
-
+        
+        //UpdateHealthDisplay (?)
         UpdateSpeedometer(Player.CurrentSpeed);
+        UpdateStyleDisplay(StyleGrader.inst.GetScoreInt(), StyleGrader.inst.StyleRank);
+        UpdateTimeDisplay(Timer.inst.GetTimeSpan(), Timer.inst.TimeRank);
     }
 }

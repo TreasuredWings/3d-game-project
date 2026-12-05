@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -71,22 +72,50 @@ public class InputManager : MonoBehaviour
         return -1;
     }
 
-    void Start()
+    public void LockCursor()
     {
-        inst = this;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
+    public void UnlockCursor()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+    void Awake()
+    {
+        inst = this;
+    }
+
+    void Start()
+    {
+        inst = this;
+        
+    }
+
     private void OnEnable()
     {
+        LookAction.action.Enable();
         MoveAction.action.Enable();
         JumpAction.action.Enable();
+        StyleAction.action.Enable();
+        for (int i = 0; i < StyleSwitch.Length; i++)
+        {
+            StyleSwitch[i].action.Enable();
+        }
     }
 
     private void OnDisable()
     {
+        LookAction.action.Disable();
         MoveAction.action.Disable();
         JumpAction.action.Disable();
+        StyleAction.action.Disable();
+        for (int i = 0; i < StyleSwitch.Length; i++)
+        {
+            StyleSwitch[i].action.Disable();
+        }
     }
 }

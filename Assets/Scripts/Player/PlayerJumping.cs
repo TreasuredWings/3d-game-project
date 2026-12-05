@@ -21,6 +21,8 @@ public class PlayerJumping : IPlayerState
 
         // Apply jump force
         player.VerticalSpeed = Mathf.Sqrt(player.JumpHeight * 2f * player.RisingGravity);
+
+        StyleGrader.inst.ActionPerformed(ScoringActions.Jump);
     }
 
     public override void StateCheck(PlayerController player)

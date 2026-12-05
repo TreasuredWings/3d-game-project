@@ -24,6 +24,8 @@ public class PlayerGrounded : IPlayerState
         {
             player.SwitchSubState(new PlayerIdle());
         }
+
+        StyleGrader.inst.ActionPerformed(ScoringActions.Land);
     }
 
     public override void StateCheck(PlayerController player)
