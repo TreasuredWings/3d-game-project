@@ -48,10 +48,10 @@ public class StyleGrader : MonoBehaviour
         _staleList.Add(action);
         if (_staleList.Count > StaleLimit)
         {
-            _staleList.RemoveAt(_staleList.Count - 1);
+            _staleList.RemoveAt(0);
         }
         StaleMult = 1f;
-        for (int i = 1; i < _staleList.Count; i++)
+        for (int i = _staleList.Count - 2; i > -1; i--)
         {
             if (_staleList[i] == action)
             {

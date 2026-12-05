@@ -19,7 +19,7 @@ public class EndScreen : MonoBehaviour
         FinalTimeRank.text = _ranks[Timer.inst.TimeRank].ToString();
         FinalTime.text = Timer.inst.GetTimeString();
         FinalStyleRank.text = _ranks[StyleGrader.inst.StyleRank].ToString();
-        FinalPoints.text = StyleGrader.inst.Score.ToString();
+        FinalPoints.text = StyleGrader.inst.GetScoreInt().ToString();
         FinalRank.text = _ranks[fRank].ToString();
     }
 
