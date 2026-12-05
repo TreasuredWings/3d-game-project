@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class EndScreen : MonoBehaviour
 {
-    public static EndScreen inst;
-
     [Header("Canvas Object References")]
     public TextMeshProUGUI FinalTimeRank;
     public TextMeshProUGUI FinalTime;
@@ -21,10 +19,5 @@ public class EndScreen : MonoBehaviour
         FinalStyleRank.text = _ranks[StyleGrader.inst.StyleRank].ToString();
         FinalPoints.text = StyleGrader.inst.GetScoreInt().ToString();
         FinalRank.text = _ranks[fRank].ToString();
-    }
-
-    void Awake()
-    {
-        inst = this;
     }
 }

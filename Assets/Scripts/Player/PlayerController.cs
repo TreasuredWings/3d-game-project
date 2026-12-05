@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Events;
 
 public class PlayerController : MonoBehaviour
 {
@@ -49,6 +50,10 @@ public class PlayerController : MonoBehaviour
     public CharacterController Controller;
     public Transform Camera;
     public LineRenderer GrappleLine;
+
+    [Header("Events")]
+    public UnityEvent<ScoringActions> ScoreAction;
+    public UnityEvent<ScoringActions> ScoreActionPerSecond;
 
 
     // Private variables
@@ -173,6 +178,16 @@ public class PlayerController : MonoBehaviour
         {
             LaunchVelocity = Vector3.zero;
         }
+    }
+
+    public void SignalScoreAction(ScoringActions action)
+    {
+        ScoreAction.Invoke(action);
+    }
+
+    public void SignalScoreActionPerSecond(ScoringActions action)
+    {
+        ScoreActionPerSecond.Invoke(action);
     }
 
     public void EnablePlayer()

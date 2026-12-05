@@ -5,7 +5,7 @@ public class PlayerHealth : MonoBehaviour
     // Adjustable health and fall boundary settings
     public int maxHealth = 6;
     public int currentHealth;
-    public float fallLimit = -20f;
+    // public float fallLimit = -20f;
 
     private Vector3 spawnPosition;
 
@@ -19,10 +19,13 @@ public class PlayerHealth : MonoBehaviour
     void Update()
     {
         // Respawn if the player falls below the map
+        /*
+        // NOTE: Falling is handled by core PlayerController
         if (transform.position.y < fallLimit)
         {
             Respawn();
         }
+        */
     }
 
     // Called by enemy projectiles and obstacles

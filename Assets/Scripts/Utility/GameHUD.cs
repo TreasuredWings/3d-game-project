@@ -16,6 +16,8 @@ public class GameHUD : MonoBehaviour
 
     [Header("Other Object References")]
     public PlayerController Player;
+    public Timer TimerRef;
+    public StyleGrader StyleGraderRef;
 
     // Private variables
     private int _displayedStyle = -1;
@@ -43,6 +45,11 @@ public class GameHUD : MonoBehaviour
         StyleRank.text = _ranks[newRank].ToString();
     }
 
+    public void UpdateHealthDisplay(int newHealth)
+    {
+        
+    }
+
     public void UpdateSpeedometer(float speed)
     {
         Speedometer.text = speed.ToString("F2");
@@ -62,9 +69,25 @@ public class GameHUD : MonoBehaviour
             ChangeStyle(Player.CurrentStyle);
         }
         
-        //UpdateHealthDisplay (?)
+        UpdateHealthDisplay(3);
         UpdateSpeedometer(Player.CurrentSpeed);
-        UpdateStyleDisplay(StyleGrader.inst.GetScoreInt(), StyleGrader.inst.StyleRank);
-        UpdateTimeDisplay(Timer.inst.GetTimeSpan(), Timer.inst.TimeRank);
+        if (StyleGraderRef != null) UpdateStyleDisplay(StyleGraderRef.GetScoreInt(), StyleGraderRef.StyleRank);
+        if (TimerRef != null) UpdateTimeDisplay(TimerRef.GetTimeSpan(), TimerRef.TimeRank);
+    }
+
+    void Start()
+    {
+        if (Player == null)
+        {
+            Debug.LogError("Error: GameHUD has no reference to a PlayerController!");
+        }
+        if (TimerRef == null)
+        {
+            Debug.LogWarning("Warning: GameHUD has no reference to a Timer, timer will not update.");
+        }
+        if (StyleGraderRef == null)
+        {
+            Debug.LogWarning("Warning: GameHUD has no reference to a StyleGrader, score will not update.");
+        }
     }
 }

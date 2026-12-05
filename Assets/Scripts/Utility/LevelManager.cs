@@ -23,9 +23,14 @@ public class LevelManager : MonoBehaviour
     [Header("Object References")]
     public PlayerController Player;
     public CameraController Camera;
+    public Timer TimerRef;
+    public StyleGrader StyleGraderRef;
     public GameObject StartCanvasObj;
     public GameObject GameHudObj;
     public GameObject EndCanvasObj;
+
+    private StartScreen _startScreen;
+    private EndScreen _endScreen;
 
     // Hide the start screen, unfreeze the game, start the timer
     public void BeginLevel()
@@ -35,17 +40,15 @@ public class LevelManager : MonoBehaviour
         InputManager.inst.LockCursor();
         Camera.LookEnabled = true;
         Player.EnablePlayer();
-        Timer.inst.StartTimer();
+        if (TimerRef != null) TimerRef.StartTimer();
     }
 
-    // Stop the timer, freeze the game (?), show the end screen, grade the player
+    // Stop the timer, freeze the game, show the end screen, grade the player
     public void FinishLevel()
     {
-        // End the player's current combo
-        StyleGrader.inst.ActionPerformed(ScoringActions.Land);
-
-        // Stop the timer, freeze the game, show the end screen
-        Timer.inst.EndTimer();
+        // End the player's current combo, stop the timer, freeze the game, show the end screen
+        if (StyleGraderRef != null) StyleGraderRef.ActionPerformed(ScoringActions.Land);
+        if (TimerRef != null) TimerRef.EndTimer();
         Player.DisablePlayer();
         Camera.LookEnabled = false;
         InputManager.inst.UnlockCursor();
@@ -53,10 +56,14 @@ public class LevelManager : MonoBehaviour
         SetCanvas(2);
 
         // Grading the player
-        int finalRank = (Timer.inst.TimeRank + StyleGrader.inst.StyleRank) / 2;
+        int finalTimeRank = 4;
+        if (TimerRef != null) finalTimeRank = TimerRef.TimeRank;
+        int finalStyleRank = 4;
+        if (StyleGraderRef != null) finalStyleRank = StyleGraderRef.StyleRank;
+        int finalRank = (finalTimeRank + finalStyleRank) / 2;
 
         // Tell the end screen script to update itself
-        EndScreen.inst.UpdateResults(finalRank);
+        _endScreen.UpdateResults(finalRank);
     }
 
     public void RestartLevel()
@@ -91,8 +98,25 @@ public class LevelManager : MonoBehaviour
 
     void Start()
     {
+        // Warning messages
+        if (Player == null)
+        {
+            Debug.LogError("Error: LevelManager has no reference to a PlayerController!");
+        }
+        if (TimerRef == null)
+        {
+            Debug.LogWarning("Warning: LevelManager has no reference to a Timer. This level will not be timed.");
+        }
+        if (StyleGraderRef == null)
+        {
+            Debug.LogWarning("Warning: LevelManager has no reference to a StyleGrader. This level will not be scored.");
+        }
+
+        // Initialization
+        _startScreen = StartCanvasObj.GetComponent<StartScreen>();
+        _endScreen = EndCanvasObj.GetComponent<EndScreen>();
         SetCanvas(0);
-        StartScreen.inst.UpdateIntro();
+        _startScreen.UpdateIntro();
         Camera.LookEnabled = false;
         InputManager.inst.UnlockCursor();
         Time.timeScale = 0;

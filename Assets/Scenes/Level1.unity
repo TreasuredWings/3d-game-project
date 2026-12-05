@@ -288,6 +288,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 850353977}
     - target: {fileID: 3209772412992069750, guid: 57b94055b21e3fe44b736dd9e433e326, type: 3}
+      propertyPath: TimerRef
+      value: 
+      objectReference: {fileID: 1456278970}
+    - target: {fileID: 3209772412992069750, guid: 57b94055b21e3fe44b736dd9e433e326, type: 3}
       propertyPath: StyleRank
       value: 
       objectReference: {fileID: 107792184}
@@ -299,6 +303,10 @@ PrefabInstance:
       propertyPath: TimeDisplay
       value: 
       objectReference: {fileID: 1009904617}
+    - target: {fileID: 3209772412992069750, guid: 57b94055b21e3fe44b736dd9e433e326, type: 3}
+      propertyPath: StyleGraderRef
+      value: 
+      objectReference: {fileID: 1303607200}
     - target: {fileID: 4775382813366726044, guid: 57b94055b21e3fe44b736dd9e433e326, type: 3}
       propertyPath: m_SizeDelta.x
       value: 15
@@ -544,6 +552,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Input Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 7312629215669882251, guid: 32d4927999b2aa044bedc47f27b22664, type: 3}
+      propertyPath: StyleAction
+      value: 
+      objectReference: {fileID: 4633066024559526669, guid: 405e0ade6a672b3498761152fada11cd, type: 3}
     - target: {fileID: 8400651269383328487, guid: 32d4927999b2aa044bedc47f27b22664, type: 3}
       propertyPath: m_LocalPosition.x
       value: 41.10356
@@ -1073,6 +1085,58 @@ PrefabInstance:
       propertyPath: Camera
       value: 
       objectReference: {fileID: 549203065}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: ScoreAction.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: ScoreActionPerSecond.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: ScoreAction.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: ScoreAction.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1303607200}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: ScoreAction.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: ScoreAction.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ActionPerformed
+      objectReference: {fileID: 0}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: ScoreActionPerSecond.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1303607200}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: ScoreActionPerSecond.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: ScoreActionPerSecond.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PointsPerSecond
+      objectReference: {fileID: 0}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: ScoreAction.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: StyleGrader, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: ScoreActionPerSecond.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: StyleGrader, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: ScoreAction.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: ScoreActionPerSecond.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7499971738248978354, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
       propertyPath: m_Layer
       value: 7

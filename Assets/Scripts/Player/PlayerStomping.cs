@@ -12,7 +12,7 @@ public class PlayerStomping : IPlayerState
         player.StompCount--;
         player.VerticalSpeed = -player.StompSpeed;
         player.CurrentSpeed = 0f;
-        StyleGrader.inst.ActionPerformed(ScoringActions.Stomp);
+        player.SignalScoreAction(ScoringActions.Stomp);
     }
 
     public override void StateCheck(PlayerController player)
@@ -31,7 +31,7 @@ public class PlayerStomping : IPlayerState
 
     public override void StateUpdate(PlayerController player)
     {
-        StyleGrader.inst.PointsPerSecond(ScoringActions.Stomp);
+        player.SignalScoreActionPerSecond(ScoringActions.Stomp);
     }
 
     public override void StateExit(PlayerController player)

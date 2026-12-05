@@ -23,7 +23,7 @@ public class PlayerDashing : IPlayerState
         }
         player.VerticalSpeed = 0f;
         player.DashCount--;
-        StyleGrader.inst.ActionPerformed(ScoringActions.Dash);
+        player.SignalScoreAction(ScoringActions.Dash);
     }
 
     public override void StateCheck(PlayerController player)
@@ -58,7 +58,7 @@ public class PlayerDashing : IPlayerState
     {
         player.CurrentSpeed = player.DashSpeed;
         _distanceDashed += player.DashSpeed * Time.deltaTime;
-        StyleGrader.inst.PointsPerSecond(ScoringActions.Dash);
+        player.SignalScoreActionPerSecond(ScoringActions.Dash);
     }
 
     public override void StateExit(PlayerController player)
