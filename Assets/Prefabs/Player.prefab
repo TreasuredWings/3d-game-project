@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 2078749403087576845}
   - component: {fileID: 5637316099930684905}
   - component: {fileID: 6449107588872117372}
+  - component: {fileID: 4945932125791607778}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -415,7 +416,9 @@ MonoBehaviour:
   FallingGravity: 75
   AirDeceleration: 30
   TerminalVelocity: 75
+  UsableStyles: 01010101
   AirUses: 1
+  RefreshOnGround: 1
   SuperJumpHeight: 15
   SuperJumpSpeedReduction: 1
   DashDistance: 15
@@ -423,7 +426,6 @@ MonoBehaviour:
   GlideMaxDuration: 3
   GlideGravity: 5
   StompSpeed: 150
-  StompCancel: 0
   GrappleableLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -436,6 +438,21 @@ MonoBehaviour:
   Controller: {fileID: 6241381592490433023}
   Camera: {fileID: 0}
   GrappleLine: {fileID: 5637316099930684905}
+--- !u!114 &4945932125791607778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2284001420706802784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c5bdcb9857b285459513d8069debb32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHealth: 6
+  currentHealth: 0
+  fallLimit: -20
 --- !u!1 &7499971738248978354
 GameObject:
   m_ObjectHideFlags: 0
