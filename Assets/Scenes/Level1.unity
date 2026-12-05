@@ -1460,6 +1460,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 901523486}
+    - target: {fileID: 8234126634845040923, guid: e25f8d06cb5ba6d4dab7c1010dea5d6d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RestartLevel
+      objectReference: {fileID: 0}
     - target: {fileID: 9104952550248793815, guid: e25f8d06cb5ba6d4dab7c1010dea5d6d, type: 3}
       propertyPath: m_Pivot.x
       value: 0
