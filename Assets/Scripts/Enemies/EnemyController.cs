@@ -1,0 +1,118 @@
+using UnityEngine;
+
+public class EnemyController : MonoBehaviour
+{
+    // Player and prefab references
+    public Transform player;
+    public GameObject projectilePrefab;
+    public GameObject deathEffectPrefab;
+
+    // Adjustable enemy settings in the Inspector
+    public float shootInterval = 2f;
+    public float projectileSpeed = 15f;
+    public float detectionRange = 25f;
+
+    private float timer;
+    private bool isDead;
+
+    void Update()
+    {
+        if (player == null || isDead) return;
+
+        // Stop shooting if the player is hidden or out of range
+        if (!CanSeePlayer())
+        {
+            timer = 0f;
+            return;
+        }
+
+        // Rotate toward the player without tilting vertically
+        Vector3 direction = player.position - transform.position;
+        direction.y = 0;
+
+        if (direction.sqrMagnitude > 0.001f)
+        {
+            transform.rotation = Quaternion.LookRotation(direction);
+        }
+
+        // Shoot at regular intervals
+        timer += Time.deltaTime;
+
+        if (timer >= shootInterval)
+        {
+            Shoot();
+            timer = 0f;
+        }
+    }
+
+    // Check distance and line of sight using a raycast
+    bool CanSeePlayer()
+    {
+        Vector3 origin = transform.position + Vector3.up * 0.5f;
+        Vector3 direction = player.position - origin;
+
+        if (direction.magnitude > detectionRange)
+            return false;
+
+        // Solid walls and buildings block enemy vision
+        if (Physics.Raycast(origin, direction.normalized,
+            out RaycastHit hit, direction.magnitude,
+            Physics.DefaultRaycastLayers,
+            QueryTriggerInteraction.Ignore))
+        {
+            return hit.collider.CompareTag("Player");
+        }
+
+        return false;
+    }
+
+    // Spawn and launch a projectile toward the player
+    void Shoot()
+    {
+        if (projectilePrefab == null) return;
+
+        Vector3 spawnPosition = transform.position
+            + transform.forward * 1f;
+
+        Vector3 direction =
+            (player.position - spawnPosition).normalized;
+
+        GameObject bullet = Instantiate(
+            projectilePrefab, spawnPosition, Quaternion.identity);
+
+        bullet.GetComponent<Rigidbody>().linearVelocity =
+            direction * projectileSpeed;
+
+        // Remove unused bullets after 5 seconds
+        Destroy(bullet, 5f);
+    }
+
+    // Enemies can only be killed by the player's dash ability
+    void OnTriggerEnter(Collider other)
+    {
+        if (isDead) return;
+
+        PlayerController playerController =
+            other.GetComponent<PlayerController>();
+
+        if (playerController == null) return;
+
+        if (playerController.State is PlayerDashing ||
+            playerController.SubState is PlayerDashing)
+        {
+            // Prevent duplicate death effects
+            isDead = true;
+
+            // Spawn the bubble effect at the enemy's position
+            if (deathEffectPrefab != null)
+            {
+                Instantiate(deathEffectPrefab,
+                    transform.position, Quaternion.identity);
+            }
+
+            // Restore the player's abilities and remove the enemy
+            playerController.RefreshAirUses();
+            Destroy(gameObject);
+        }
+    }
+}
