@@ -4,6 +4,9 @@ using UnityEngine.Events;
 
 public class PlayerController : MonoBehaviour
 {
+    // Singleton
+    public static PlayerController inst;
+
     [Header("Movement Parameters")]
     public float TopSpeed = 10f;
     public float Acceleration = 1f;
@@ -88,9 +91,6 @@ public class PlayerController : MonoBehaviour
     public float GlideTime {get; set;}
     public int GrappleCount {get; set;}
     public Vector3 LaunchVelocity {get; set;} = Vector3.zero;
-    
-    // Other public variables
-    public int Health {get; private set;}
 
     // Functions
 
@@ -199,6 +199,11 @@ public class PlayerController : MonoBehaviour
         ScoreActionPerSecond.Invoke(action);
     }
 
+    public void SetImmunity(bool value)
+    {
+        _healthRef.Immune = value;
+    }
+
     public void EnablePlayer()
     {
         // Initialize unassigned variables
@@ -219,17 +224,22 @@ public class PlayerController : MonoBehaviour
             GrappleLine.positionCount = 0;
         }
 
+        if (_healthRef != null) _healthRef.Immune = false;
+
         SwitchState(new PlayerFalling());
     }
 
     public void DisablePlayer()
     {
+        if (_healthRef != null) _healthRef.Immune = true;
         SwitchState(new PlayerInactive());
     }
 
     // MonoBehavior fuctions
     void Awake()
     {
+        inst = this;
+
         RefreshAirUses();
         _state = new PlayerInactive();
         _state.StateEnter(this);

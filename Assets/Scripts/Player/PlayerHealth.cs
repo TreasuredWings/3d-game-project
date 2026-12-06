@@ -6,6 +6,8 @@ public class PlayerHealth : MonoBehaviour
     public int maxHealth = 6;
     public int currentHealth;
     // public float fallLimit = -20f;
+    
+    public bool Immune {get; set;} = true;
 
     private Vector3 spawnPosition;
 
@@ -31,6 +33,9 @@ public class PlayerHealth : MonoBehaviour
     // Called by enemy projectiles and obstacles
     public void TakeDamage(int damage)
     {
+        // Do not take damage if the player is immune
+        if (Immune) return;
+
         currentHealth = Mathf.Max(0, currentHealth - damage);
 
         // Respawn when health reaches zero

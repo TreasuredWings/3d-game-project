@@ -18,6 +18,14 @@ public class EnemyController : MonoBehaviour
     private float timer;
     private bool isDead;
 
+    void Start()
+    {
+        if (player == null)
+        {
+            player = PlayerController.inst.transform;
+        }
+    }
+
     void Update()
     {
         if (player == null || isDead) return;
@@ -95,16 +103,25 @@ public class EnemyController : MonoBehaviour
     {
         if (isDead) return;
 
-        PlayerController playerController =
-            other.GetComponent<PlayerController>();
+        PlayerController playerController = other.GetComponent<PlayerController>();
 
-        if (playerController == null) return;
+        bool directHit = false;
 
-        if (playerController.State is PlayerDashing)
+        if (playerController != null)
         {
-            // Prevent duplicate death effects
-            isDead = true;
+            if (playerController.transform.position.y >= transform.position.y
+                || playerController.State is PlayerDashing
+                || playerController.State is PlayerStomping)
+            {
+                directHit = true;
+                isDead = true;
+            }
+        }
 
+        // TODO: Have a check for stomp effect radius
+
+        if (isDead)
+        {
             // Spawn the bubble effect at the enemy's position
             if (deathEffectPrefab != null)
             {
@@ -112,10 +129,14 @@ public class EnemyController : MonoBehaviour
                     transform.position, Quaternion.identity);
             }
 
-            // Restore the player's abilities, make the player jump, and remove the enemy
-            playerController.RefreshAirUses();
-            playerController.SwitchState(new PlayerJumping());
-            playerController.ResetHorizontalSpeed();
+            // On stomping, restore the player's abilities and make the player jump
+            if (directHit)
+            {
+                playerController.RefreshAirUses();
+                playerController.SwitchState(new PlayerJumping());
+                playerController.ResetHorizontalSpeed();
+            }
+            
             Defeated.Invoke(ScoringActions.Kill);
             Destroy(gameObject);
         }

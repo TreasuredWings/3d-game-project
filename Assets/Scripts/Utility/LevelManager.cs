@@ -28,6 +28,8 @@ public class LevelManager : MonoBehaviour
     public GameObject StartCanvasObj;
     public GameObject GameHudObj;
     public GameObject EndCanvasObj;
+    public GameObject PauseCanvasObj;
+    public GameObject DeadCanvasObj;
 
     private StartScreen _startScreen;
     private EndScreen _endScreen;
@@ -71,11 +73,27 @@ public class LevelManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
+    public void PauseGame()
+    {
+        Camera.LookEnabled = false;
+        InputManager.inst.UnlockCursor();
+        Time.timeScale = 0;
+    }
+
+    public void ResumeGame()
+    {
+        Time.timeScale = 1;
+        InputManager.inst.UnlockCursor();
+        Camera.LookEnabled = true;
+    }
+
     private void SetCanvas(int target)
     {
         StartCanvasObj.SetActive(false);
         GameHudObj.SetActive(false);
         EndCanvasObj.SetActive(false);
+        PauseCanvasObj.SetActive(false);
+        DeadCanvasObj.SetActive(false);
         switch (target)
         {
             case 0:
@@ -87,6 +105,12 @@ public class LevelManager : MonoBehaviour
                 break;
             case 2:
                 EndCanvasObj.SetActive(true);
+                break;
+            case 3:
+                PauseCanvasObj.SetActive(true);
+                break;
+            case 4:
+                DeadCanvasObj.SetActive(true);
                 break;
         }
     }
@@ -115,6 +139,8 @@ public class LevelManager : MonoBehaviour
         // Initialization
         _startScreen = StartCanvasObj.GetComponent<StartScreen>();
         _endScreen = EndCanvasObj.GetComponent<EndScreen>();
+        // TODO: Initialize pause screen script (pause screen needs to know the level details)
+        // Initialize 
         SetCanvas(0);
         _startScreen.UpdateIntro();
         Camera.LookEnabled = false;
