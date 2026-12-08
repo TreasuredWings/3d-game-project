@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2690301481889247055}
   - component: {fileID: 7919133453207708377}
   - component: {fileID: 2049793781542214915}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FrontVisor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -105,9 +105,9 @@ GameObject:
   - component: {fileID: 5637316099930684905}
   - component: {fileID: 6449107588872117372}
   - component: {fileID: 4945932125791607778}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -438,6 +438,12 @@ MonoBehaviour:
   Controller: {fileID: 6241381592490433023}
   Camera: {fileID: 0}
   GrappleLine: {fileID: 5637316099930684905}
+  ScoreAction:
+    m_PersistentCalls:
+      m_Calls: []
+  ScoreActionPerSecond:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &4945932125791607778
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -452,7 +458,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 6
   currentHealth: 0
-  fallLimit: -20
 --- !u!1 &7499971738248978354
 GameObject:
   m_ObjectHideFlags: 0
@@ -464,7 +469,7 @@ GameObject:
   - component: {fileID: 5332987898610350870}
   - component: {fileID: 6434463491450292975}
   - component: {fileID: 7995637258577515449}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -64,6 +64,7 @@ public class PlayerController : MonoBehaviour
 
     private IPlayerState _state;
     private IPlayerState _subState;
+    private IPlayerState _lastState;
     private PlayerHealth _healthRef;
 
     // Getters and setters
@@ -71,6 +72,7 @@ public class PlayerController : MonoBehaviour
     // State-related variables
     public IPlayerState State {get {return _state;}}
     public IPlayerState SubState {get {return _subState;}}
+    public IPlayerState LastState{get {return _lastState;}}
 
     // Input-related variables
     public bool MoveInputActive {get; set;} = false;
@@ -98,6 +100,7 @@ public class PlayerController : MonoBehaviour
     public void SwitchState(IPlayerState newState)
     {
         _state.StateExit(this);
+        _lastState = _state;
         _state = newState;
         _subState = null;
         _state.StateEnter(this);

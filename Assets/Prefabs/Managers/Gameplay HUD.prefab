@@ -748,12 +748,14 @@ MonoBehaviour:
   - Slam
   - Grapple
   StyleIndicator: {fileID: 3278577151875336983}
-  TimeRank: {fileID: 0}
-  TimeDisplay: {fileID: 0}
-  StyleRank: {fileID: 0}
-  StylePoints: {fileID: 0}
+  TimeRank: {fileID: 460122350145228143}
+  TimeDisplay: {fileID: 2019910209160134817}
+  StyleRank: {fileID: 7408268726160127390}
+  StylePoints: {fileID: 9018098159827712204}
   Speedometer: {fileID: 2043637530257389527}
   Player: {fileID: 0}
+  TimerRef: {fileID: 0}
+  StyleGraderRef: {fileID: 0}
 --- !u!1 &7711669015838538630
 GameObject:
   m_ObjectHideFlags: 0

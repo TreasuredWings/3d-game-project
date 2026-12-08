@@ -5,6 +5,9 @@ public class LevelManager : MonoBehaviour
 {
     public static LevelManager inst;
 
+    [Header("Debug Toggle")]
+    public bool IsTestLevel = false;
+
     [Header("Level Details")]
     public string LevelNumber = "1";
     public string LevelName = "Default";
@@ -135,16 +138,23 @@ public class LevelManager : MonoBehaviour
         {
             Debug.LogWarning("Warning: LevelManager has no reference to a StyleGrader. This level will not be scored.");
         }
-
-        // Initialization
-        _startScreen = StartCanvasObj.GetComponent<StartScreen>();
-        _endScreen = EndCanvasObj.GetComponent<EndScreen>();
-        // TODO: Initialize pause screen script (pause screen needs to know the level details)
+        
         // Initialize 
-        SetCanvas(0);
-        _startScreen.UpdateIntro();
-        Camera.LookEnabled = false;
-        InputManager.inst.UnlockCursor();
-        Time.timeScale = 0;
+        if (IsTestLevel)
+        {
+            InputManager.inst.LockCursor();
+            Camera.LookEnabled = true;
+            Player.EnablePlayer();
+        }
+        else
+        {
+            _startScreen = StartCanvasObj.GetComponent<StartScreen>();
+            _endScreen = EndCanvasObj.GetComponent<EndScreen>();
+            SetCanvas(0);
+            _startScreen.UpdateIntro();
+            Camera.LookEnabled = false;
+            InputManager.inst.UnlockCursor();
+            Time.timeScale = 0;
+        }
     }
 }
