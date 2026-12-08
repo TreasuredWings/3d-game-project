@@ -90,11 +90,15 @@ public class LevelManager : MonoBehaviour
         Camera.LookEnabled = true;
     }
 
+    // Handles the logic for failing the level
     public void Failed()
     {
-        
+        SetCanvas(4);
+        Camera.LookEnabled = false;
+        InputManager.inst.UnlockCursor();
     }
 
+    // Change which canvas is active
     private void SetCanvas(int target)
     {
         StartCanvasObj.SetActive(false);

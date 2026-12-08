@@ -23,7 +23,7 @@ public class PlayerDashing : IPlayerState
         }
         player.VerticalSpeed = 0f;
         player.DashCount--;
-        player.SetImmunity(true);
+        player.Immune = true;
         player.SignalScoreAction(ScoringActions.Dash);
     }
 
@@ -64,6 +64,6 @@ public class PlayerDashing : IPlayerState
 
     public override void StateExit(PlayerController player)
     {
-        player.SetImmunity(false);
+        player.Immune = false;
     }
 }

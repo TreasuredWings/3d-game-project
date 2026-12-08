@@ -1,11 +1,14 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.Events;
 
 public class PlayerController : MonoBehaviour
 {
     // Singleton
     public static PlayerController inst;
+
+    [Header("Health Parameters")]
+    public int MaxHealth = 3;
+    public bool Immune = false;
 
     [Header("Movement Parameters")]
     public float TopSpeed = 10f;
@@ -18,6 +21,11 @@ public class PlayerController : MonoBehaviour
     public float FallingGravity = 80f;
     public float AirDeceleration = 30f;
     public float TerminalVelocity = 80f;
+
+    [Header("Hurt Parameters")]
+    public float HurtTime = 0.5f;
+    public float HurtKnockup = 2.5f;
+    public float HurtKnockback = 10f;
 
     [Header("Style Parameters")]
     public int CurrentStageNumber = 1;
@@ -51,9 +59,10 @@ public class PlayerController : MonoBehaviour
 
 
     [Header("Component References")]
-    public CharacterController Controller;
     public Transform Camera;
+    public CharacterController Controller;
     public LineRenderer GrappleLine;
+    public GameObject Body;
 
     [Header("Events")]
     public UnityEvent<ScoringActions> ScoreAction = new UnityEvent<ScoringActions>();
@@ -65,14 +74,17 @@ public class PlayerController : MonoBehaviour
     private IPlayerState _state;
     private IPlayerState _subState;
     private IPlayerState _lastState;
-    private PlayerHealth _healthRef;
 
     // Getters and setters
 
     // State-related variables
     public IPlayerState State {get {return _state;}}
     public IPlayerState SubState {get {return _subState;}}
-    public IPlayerState LastState{get {return _lastState;}}
+    public IPlayerState LastState {get {return _lastState;}}
+
+    // General player status variables
+    public int Health {get; private set;}
+    public bool Dead {get; private set;}
 
     // Input-related variables
     public bool MoveInputActive {get; set;} = false;
@@ -203,9 +215,31 @@ public class PlayerController : MonoBehaviour
         ScoreActionPerSecond?.Invoke(action);
     }
 
-    public void SetImmunity(bool value)
+    public void Hurt(int damage, Vector3 fromDir)
     {
-        _healthRef.Immune = value;
+        if (!Immune)
+        {
+            // Take damage
+            Health -= damage;
+            SignalScoreAction(ScoringActions.Hit);
+            // Choose a state to enter: if still alive, enter Hurt. if dead, enter Death
+            if (Health <= 0)
+            {
+                // Player died
+                Die();
+            }
+            else
+            {
+                // Switch state to PlayerHurt
+                SwitchState(new PlayerHurt(fromDir));
+            }
+        }
+    }
+
+    public void Die()
+    {
+        SwitchState(new PlayerDying());
+        LevelManager.inst.Failed();
     }
 
     public void ApplyStageUnlocks()
@@ -249,14 +283,11 @@ public class PlayerController : MonoBehaviour
             GrappleLine.positionCount = 0;
         }
 
-        if (_healthRef != null) _healthRef.Immune = false;
-
         SwitchState(new PlayerFalling());
     }
 
     public void DisablePlayer()
     {
-        if (_healthRef != null) _healthRef.Immune = true;
         SwitchState(new PlayerInactive());
     }
 
@@ -265,15 +296,10 @@ public class PlayerController : MonoBehaviour
     {
         inst = this;
 
+        Health = MaxHealth;
         RefreshAirUses();
         _state = new PlayerInactive();
         _state.StateEnter(this);
-
-        _healthRef = GetComponent<PlayerHealth>();
-        if (_healthRef == null)
-        {
-            Debug.LogWarning("Warning: PlayerController could not find a PlayerHealth script. Player is now immune.");
-        }
     }
 
     // Update
@@ -307,9 +333,8 @@ public class PlayerController : MonoBehaviour
         // If the player is below y = 0, they must die
         if (transform.position.y < 0)
         {
-            // TODO: Instead of restarting the level, show the fail screen and let the player's click restart the level
-            SwitchState(new PlayerInactive());
-            
+            // Shut up player. Die.
+            Die();
         }
     }
     private void OnControllerColliderHit(ControllerColliderHit hit)

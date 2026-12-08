@@ -94,6 +94,8 @@ public class EnemyController : MonoBehaviour
         bullet.GetComponent<Rigidbody>().linearVelocity =
             direction * projectileSpeed;
 
+        bullet.GetComponent<EnemyProjectile>().MovingDirection = direction;
+
         // Remove unused bullets after 5 seconds
         Destroy(bullet, 5f);
     }

@@ -4,8 +4,15 @@ public class EnemyProjectile : MonoBehaviour
 {
     // Damage dealt by each projectile
     public int damage = 1;
+    public Vector3 MovingDirection {get; set;}
 
     private bool hasHit;
+    
+
+    void Awake()
+    {
+        MovingDirection = GetComponent<Rigidbody>().linearVelocity;
+    }
 
     void OnTriggerEnter(Collider other)
     {
@@ -16,11 +23,9 @@ public class EnemyProjectile : MonoBehaviour
         {
             hasHit = true;
 
-            PlayerHealth health = other.GetComponent<PlayerHealth>();
-
-            if (health != null)
+            if (other.TryGetComponent<PlayerController>(out var player) && !player.Dead)
             {
-                health.TakeDamage(damage);
+                player.Hurt(damage, MovingDirection);
             }
 
             Destroy(gameObject);

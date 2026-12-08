@@ -47,7 +47,7 @@ MonoBehaviour:
   LookAction: {fileID: -5630151704836100654, guid: 405e0ade6a672b3498761152fada11cd, type: 3}
   MoveAction: {fileID: -1680190386980627800, guid: 405e0ade6a672b3498761152fada11cd, type: 3}
   JumpAction: {fileID: -2099379676528639254, guid: 405e0ade6a672b3498761152fada11cd, type: 3}
-  StyleAction: {fileID: 4633066024559526669, guid: 405e0ade6a672b3498761152fada11cd, type: 3}
+  StyleAction: {fileID: 3507958179459684596, guid: 405e0ade6a672b3498761152fada11cd, type: 3}
   StyleSwitch:
   - {fileID: -887566493439716601, guid: 405e0ade6a672b3498761152fada11cd, type: 3}
   - {fileID: -6153802290814705826, guid: 405e0ade6a672b3498761152fada11cd, type: 3}

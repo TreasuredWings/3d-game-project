@@ -408,6 +408,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d033c9078d7b1c2898f876cc46c0d18a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  MaxHealth: 3
+  Immune: 0
   TopSpeed: 15
   Acceleration: 60
   Deceleration: 60
@@ -416,6 +418,9 @@ MonoBehaviour:
   FallingGravity: 75
   AirDeceleration: 30
   TerminalVelocity: 75
+  HurtTime: 0.5
+  HurtKnockup: 2.5
+  HurtKnockback: 10
   UsableStyles: 01010101
   AirUses: 1
   RefreshOnGround: 1
@@ -435,9 +440,10 @@ MonoBehaviour:
   GrappleAimRadius: 0.5
   MomentumCarryMultiplier: 1
   MomentumDrag: 2.5
-  Controller: {fileID: 6241381592490433023}
   Camera: {fileID: 0}
+  Controller: {fileID: 6241381592490433023}
   GrappleLine: {fileID: 5637316099930684905}
+  Body: {fileID: 7499971738248978354}
   ScoreAction:
     m_PersistentCalls:
       m_Calls: []

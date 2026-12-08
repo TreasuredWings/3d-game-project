@@ -12,7 +12,7 @@ public class PlayerStomping : IPlayerState
         player.StompCount--;
         player.VerticalSpeed = -player.StompSpeed;
         player.CurrentSpeed = 0f;
-        player.SetImmunity(true);
+        player.Immune = true;
         player.SignalScoreAction(ScoringActions.Stomp);
     }
 
@@ -37,6 +37,6 @@ public class PlayerStomping : IPlayerState
 
     public override void StateExit(PlayerController player)
     {
-        player.SetImmunity(false);
+        player.Immune = false;
     }
 }
