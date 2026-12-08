@@ -21,6 +21,8 @@ public class StyleGrader : MonoBehaviour
 
     public int StyleRank {get; private set;} = 0;
 
+    private PlayerController _player;
+
     private List<ScoringActions> _staleList = new List<ScoringActions>{};
     private List<ScoringActions> _comboList = new List<ScoringActions>{};
 
@@ -103,10 +105,26 @@ public class StyleGrader : MonoBehaviour
         inst = this;
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void OnEnable()
     {
-        
+        if (!_player)
+        {
+            _player = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
+        }
+        if (_player)
+        {
+            _player.ScoreAction.AddListener(ActionPerformed);
+        }
+
+        // TODO: Subscribe to enemies, breakable walls, refresh crystals, etc (?)
+    }
+
+    void OnDisable()
+    {
+        if (_player)
+        {
+            _player.ScoreAction.RemoveListener(ActionPerformed);
+        }
     }
 
     // Update is called once per frame

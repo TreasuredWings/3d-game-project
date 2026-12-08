@@ -56,8 +56,8 @@ public class PlayerController : MonoBehaviour
     public LineRenderer GrappleLine;
 
     [Header("Events")]
-    public UnityEvent<ScoringActions> ScoreAction;
-    public UnityEvent<ScoringActions> ScoreActionPerSecond;
+    public UnityEvent<ScoringActions> ScoreAction = new UnityEvent<ScoringActions>();
+    public UnityEvent<ScoringActions> ScoreActionPerSecond = new UnityEvent<ScoringActions>();
 
 
     // Private variables
@@ -195,12 +195,12 @@ public class PlayerController : MonoBehaviour
 
     public void SignalScoreAction(ScoringActions action)
     {
-        ScoreAction.Invoke(action);
+        ScoreAction?.Invoke(action);
     }
 
     public void SignalScoreActionPerSecond(ScoringActions action)
     {
-        ScoreActionPerSecond.Invoke(action);
+        ScoreActionPerSecond?.Invoke(action);
     }
 
     public void SetImmunity(bool value)
