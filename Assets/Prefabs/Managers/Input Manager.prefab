@@ -53,3 +53,5 @@ MonoBehaviour:
   - {fileID: -6153802290814705826, guid: 405e0ade6a672b3498761152fada11cd, type: 3}
   - {fileID: -6084498086368949699, guid: 405e0ade6a672b3498761152fada11cd, type: 3}
   - {fileID: 6374427552587837791, guid: 405e0ade6a672b3498761152fada11cd, type: 3}
+  PauseAction: {fileID: 1521698188593981592, guid: 405e0ade6a672b3498761152fada11cd, type: 3}
+  RestartAction: {fileID: 8648640979677883809, guid: 405e0ade6a672b3498761152fada11cd, type: 3}

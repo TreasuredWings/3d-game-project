@@ -1,16 +1,71 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public enum GameState {Menu, Game};
 
 public class GameManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static GameManager inst;
+
+    [Header("Static Game Data")]
+    public int NumberOfLevels = 10;
+    public string LevelPrefix = "Level";
+
+    [Header("Scene Names")]
+    public string MainMenuSceneName = "MainMenuScene";
+    public string EndOfGameSceneName = "CompletedScene";
+
+    [Header("Dynamic Game Data")]
+    public int CurrentLevel = 0;
+
+    public GameState State {get; set;}
+
+    public void LoadNextLevel()
     {
-        
+        string scene;
+        int nextLevel = CurrentLevel + 1;
+        if (nextLevel > NumberOfLevels)
+        {
+            // DO NOT LOAD ANOTHER LEVEL
+            // Instead, go to the congratulations screen
+            scene = EndOfGameSceneName;
+        }
+        else
+        {
+            scene = LevelPrefix + nextLevel.ToString();
+        }
+        SceneManager.LoadScene(scene);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void LoadSpecificLevel(int number)
     {
-        
+        if (number < 1 || number > NumberOfLevels)
+        {
+            // DO NOT LOAD SHIT
+            Debug.LogError("Error: GameManager attempted to load a non-existent level! number = " + number.ToString());
+            return;
+        }
+        string scene = LevelPrefix + number.ToString();
+        SceneManager.LoadScene(scene);
+    }
+
+    public void ReturnToMainMenu()
+    {
+        SceneManager.LoadScene(MainMenuSceneName);
+    }
+
+    // Ensure that there is only one GameManager at a time.
+    // If a GameManager attempts to awaken while another GameManager already
+    // exists, that GameManager will delete itself.
+    void Awake()
+    {
+        if (inst && inst != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        inst = this;
+        DontDestroyOnLoad(gameObject);
     }
 }

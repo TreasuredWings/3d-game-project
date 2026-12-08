@@ -9,7 +9,7 @@ public class LevelManager : MonoBehaviour
     public bool IsTestLevel = false;
 
     [Header("Level Details")]
-    public string LevelNumber = "1";
+    public int LevelNumber = 1;
     public string LevelName = "Default";
     public string LevelDescription = "This is a default description for a level. Good luck!";
 
@@ -40,6 +40,8 @@ public class LevelManager : MonoBehaviour
     // Hide the start screen, unfreeze the game, start the timer
     public void BeginLevel()
     {
+        Debug.Log("Was clicked");
+        GameManager.inst.State = GameState.Game;
         SetCanvas(1);
         Time.timeScale = 1;
         InputManager.inst.LockCursor();
@@ -52,6 +54,7 @@ public class LevelManager : MonoBehaviour
     public void FinishLevel()
     {
         // End the player's current combo, stop the timer, freeze the game, show the end screen
+        GameManager.inst.State = GameState.Menu;
         if (StyleGraderRef != null) StyleGraderRef.ActionPerformed(ScoringActions.Land);
         if (TimerRef != null) TimerRef.EndTimer();
         Player.DisablePlayer();
@@ -73,26 +76,41 @@ public class LevelManager : MonoBehaviour
 
     public void RestartLevel()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        GameManager.inst.LoadSpecificLevel(LevelNumber);
+    }
+
+    public void NextLevel()
+    {
+        GameManager.inst.LoadNextLevel();
+    }
+
+    public void ReturnToLevelSelect()
+    {
+        GameManager.inst.ReturnToMainMenu();
     }
 
     public void PauseGame()
     {
+        GameManager.inst.State = GameState.Menu;
         Camera.LookEnabled = false;
         InputManager.inst.UnlockCursor();
         Time.timeScale = 0;
+        SetCanvas(3);
     }
 
     public void ResumeGame()
     {
+        GameManager.inst.State = GameState.Game;
+        SetCanvas(1);
         Time.timeScale = 1;
-        InputManager.inst.UnlockCursor();
+        InputManager.inst.LockCursor();
         Camera.LookEnabled = true;
     }
 
     // Handles the logic for failing the level
     public void Failed()
     {
+        GameManager.inst.State = GameState.Menu;
         SetCanvas(4);
         Camera.LookEnabled = false;
         InputManager.inst.UnlockCursor();
@@ -147,6 +165,9 @@ public class LevelManager : MonoBehaviour
         {
             Debug.LogWarning("Warning: LevelManager has no reference to a StyleGrader. This level will not be scored.");
         }
+
+        GameManager.inst.CurrentLevel = LevelNumber;
+        GameManager.inst.State = GameState.Menu;
         
         // Initialize 
         if (IsTestLevel)
@@ -154,6 +175,7 @@ public class LevelManager : MonoBehaviour
             InputManager.inst.LockCursor();
             Camera.LookEnabled = true;
             Player.EnablePlayer();
+            GameManager.inst.State = GameState.Game;
         }
         else
         {

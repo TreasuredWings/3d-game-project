@@ -308,7 +308,10 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         // Process inputs from the player
-        HandleInput();
+        if (GameManager.inst.State == GameState.Game)
+        {
+            HandleInput();
+        }
 
         // Check for any needed state transitions based on player input
         _state.StateCheck(this);

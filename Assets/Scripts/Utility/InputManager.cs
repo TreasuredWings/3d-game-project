@@ -12,6 +12,8 @@ public class InputManager : MonoBehaviour
     public InputActionReference JumpAction;
     public InputActionReference StyleAction;
     public InputActionReference[] StyleSwitch;
+    public InputActionReference PauseAction;
+    public InputActionReference RestartAction;
 
     public bool IsMoving()
     {
@@ -92,7 +94,6 @@ public class InputManager : MonoBehaviour
     void Start()
     {
         inst = this;
-        
     }
 
     private void OnEnable()
@@ -105,6 +106,7 @@ public class InputManager : MonoBehaviour
         {
             StyleSwitch[i].action.Enable();
         }
+        PauseAction.action.Enable();
     }
 
     private void OnDisable()
@@ -116,6 +118,20 @@ public class InputManager : MonoBehaviour
         for (int i = 0; i < StyleSwitch.Length; i++)
         {
             StyleSwitch[i].action.Disable();
+        }
+        PauseAction.action.Disable();
+    }
+
+    void Update()
+    {
+        if (GameManager.inst.State == GameState.Game && PauseAction.action.triggered)
+        {
+            LevelManager.inst.PauseGame();
+        }
+
+        if (GameManager.inst.State == GameState.Game && RestartAction.action.triggered)
+        {
+            LevelManager.inst.RestartLevel();
         }
     }
 }

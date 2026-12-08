@@ -16,13 +16,11 @@ public class ObstacleDamage : MonoBehaviour
         // Prevent damage from being applied every physics update
         if (Time.time < nextDamageTime) return;
 
-        PlayerHealth health = other.GetComponent<PlayerHealth>();
-
-        if (health != null)
+        if (other.TryGetComponent<PlayerController>(out var player))
         {
             // Reset the damage cooldown and reduce player health
             nextDamageTime = Time.time + damageInterval;
-            health.TakeDamage(damage);
+            player.Hurt(damage, player.transform.forward);
         }
     }
 }

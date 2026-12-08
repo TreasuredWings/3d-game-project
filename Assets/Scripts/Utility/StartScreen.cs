@@ -10,7 +10,7 @@ public class StartScreen : MonoBehaviour
 
     public void UpdateIntro()
     {
-        LevelNumber.text = LevelManager.inst.LevelNumber;
+        LevelNumber.text = LevelManager.inst.LevelNumber.ToString();
         LevelName.text = LevelManager.inst.LevelName;
         LevelDescription.text = LevelManager.inst.LevelDescription;
     }

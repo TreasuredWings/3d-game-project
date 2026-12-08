@@ -44,13 +44,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1762442eb264164eb5ec0158b342f48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  IsTestLevel: 0
   LevelNumber: 1
-  LevelName: Stylish
-  BronzeTime: 30
-  SilverTime: 20
-  GoldTime: 10
-  SecretTime: 5
-  BronzeStyle: 100
-  SilverStyle: 300
-  GoldStyle: 500
-  SecretStyle: 1000
+  LevelName: Default
+  LevelDescription: This is a default level description. Good luck!
+  TimeRanks:
+  - 30
+  - 20
+  - 15
+  - 10
+  StyleRanks: 64000000bc02000090010000c8000000
+  EnabledStyles: 01010101
+  EnableGroundRefresh: 1
+  Player: {fileID: 0}
+  Camera: {fileID: 0}
+  TimerRef: {fileID: 0}
+  StyleGraderRef: {fileID: 0}
+  StartCanvasObj: {fileID: 0}
+  GameHudObj: {fileID: 0}
+  EndCanvasObj: {fileID: 0}
+  PauseCanvasObj: {fileID: 0}
+  DeadCanvasObj: {fileID: 0}
