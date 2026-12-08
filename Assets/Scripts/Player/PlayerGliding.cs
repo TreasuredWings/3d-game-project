@@ -18,8 +18,6 @@ public class PlayerGliding : IPlayerState
         {
             player.SwitchSubState(new PlayerIdle());
         }
-        
-        Debug.Log("PlayerGliding state entered");
     }
 
     public override void StateCheck(PlayerController player)

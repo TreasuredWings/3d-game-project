@@ -21,8 +21,6 @@ public class PlayerFalling : IPlayerState
 
         // Reset falling speed
         player.VerticalSpeed = 0f;
-
-        Debug.Log("PlayerFalling state entered");
     }
 
     public override void StateCheck(PlayerController player)
@@ -32,15 +30,32 @@ public class PlayerFalling : IPlayerState
         // Grounded
         // NOTE: The player can't jump again, no transition needed
 
-        if (player.CurrentStyle == 0 && player.StyleActionPressed && player.DashCount >= 1)
+        if (player.CurrentStyle == 0 && player.StyleActionHeld && player.SuperJumpCount > 0)
+        {
+            // Super jump
+            player.SwitchState(new PlayerSuperJumping());
+            return;
+        }
+        if (player.CurrentStyle == 1 && player.StyleActionPressed && player.DashCount > 0)
         {
             player.SwitchState(new PlayerDashing());
             return;
         }
-        if (player.CurrentStyle == 1 && player.StyleActionHeld && player.GlideTime > 0)
+        if (player.CurrentStyle == 2 && player.StyleActionPressed && player.StompCount > 0)
         {
-            player.SwitchState(new PlayerGliding());
+            // Stomp
+            player.SwitchState(new PlayerStomping());
             return;
+        }
+        if (player.CurrentStyle == 3 && player.StyleActionPressed && player.GrappleCount > 0)
+        {
+            // Grapple hook
+            Vector3 hitVector = player.TryStartGrapple();
+            if (!Equals(hitVector, Vector3.zero))
+            {
+                player.SwitchState(new PlayerGrappling(hitVector));
+                return;
+            }
         }
 
         if (player.Controller.isGrounded)
@@ -54,6 +69,7 @@ public class PlayerFalling : IPlayerState
     {
         // Apply gravity
         player.VerticalSpeed += -player.FallingGravity * Time.deltaTime;
+        player.VerticalSpeed = Mathf.Clamp(player.VerticalSpeed, -player.TerminalVelocity, 0f);
     }
 
     public override void StateExit(PlayerController player)

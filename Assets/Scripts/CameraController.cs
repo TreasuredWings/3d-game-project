@@ -6,8 +6,11 @@ public class CameraController : MonoBehaviour
 {
     public Transform target;
     public float lookSpeed = 3f;
+    public Vector3 Offset;
     public float verticalLowerBoundAngle = 0f;
     public float verticalUpperBoundAngle = 80f;
+
+    public bool LookEnabled = true;
 
     private Vector3 _lookVector;
     private Vector3 _lookAngle;
@@ -15,7 +18,7 @@ public class CameraController : MonoBehaviour
     private void AdjustCameraOrientation()
     {
         // Track the target's position
-        transform.position = target.transform.position;
+        transform.position = target.transform.position + Offset;
         
         // Get a look vector from input manager
         _lookVector = InputManager.inst.GetLookVector();
@@ -52,6 +55,9 @@ public class CameraController : MonoBehaviour
 
     void LateUpdate()
     {
-        AdjustCameraOrientation();
+        if (LookEnabled)
+        {
+            AdjustCameraOrientation();
+        }
     }
 }

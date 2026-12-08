@@ -1,0 +1,144 @@
+using UnityEngine;
+using UnityEngine.Events;
+
+public class EnemyController : MonoBehaviour
+{
+    // Player and prefab references
+    public Transform player;
+    public GameObject projectilePrefab;
+    public GameObject deathEffectPrefab;
+
+    // Adjustable enemy settings in the Inspector
+    public float shootInterval = 2f;
+    public float projectileSpeed = 15f;
+    public float detectionRange = 25f;
+
+    public UnityEvent<ScoringActions> Defeated;
+
+    private float timer;
+    private bool isDead;
+
+    void Start()
+    {
+        if (player == null)
+        {
+            player = PlayerController.inst.transform;
+        }
+    }
+
+    void Update()
+    {
+        if (player == null || isDead) return;
+
+        // Stop shooting if the player is hidden or out of range
+        if (!CanSeePlayer())
+        {
+            timer = 0f;
+            return;
+        }
+
+        // Rotate toward the player without tilting vertically
+        Vector3 direction = player.position - transform.position;
+        direction.y = 0;
+
+        if (direction.sqrMagnitude > 0.001f)
+        {
+            transform.rotation = Quaternion.LookRotation(direction);
+        }
+
+        // Shoot at regular intervals
+        timer += Time.deltaTime;
+
+        if (timer >= shootInterval)
+        {
+            Shoot();
+            timer = 0f;
+        }
+    }
+
+    // Check distance and line of sight using a raycast
+    bool CanSeePlayer()
+    {
+        Vector3 origin = transform.position + Vector3.up * 0.5f;
+        Vector3 direction = player.position - origin;
+
+        if (direction.magnitude > detectionRange)
+            return false;
+
+        // Solid walls and buildings block enemy vision
+        if (Physics.Raycast(origin, direction.normalized,
+            out RaycastHit hit, direction.magnitude,
+            Physics.DefaultRaycastLayers,
+            QueryTriggerInteraction.Ignore))
+        {
+            return hit.collider.CompareTag("Player");
+        }
+
+        return false;
+    }
+
+    // Spawn and launch a projectile toward the player
+    void Shoot()
+    {
+        if (projectilePrefab == null) return;
+
+        Vector3 spawnPosition = transform.position
+            + transform.forward * 1f;
+
+        Vector3 direction =
+            (player.position - spawnPosition).normalized;
+
+        GameObject bullet = Instantiate(
+            projectilePrefab, spawnPosition, Quaternion.identity);
+
+        bullet.GetComponent<Rigidbody>().linearVelocity =
+            direction * projectileSpeed;
+
+        // Remove unused bullets after 5 seconds
+        Destroy(bullet, 5f);
+    }
+
+    // Enemies can only be killed by the player's dash ability
+    void OnTriggerEnter(Collider other)
+    {
+        if (isDead) return;
+
+        PlayerController playerController = other.GetComponent<PlayerController>();
+
+        bool directHit = false;
+
+        if (playerController != null)
+        {
+            if (playerController.transform.position.y >= transform.position.y
+                || playerController.State is PlayerDashing
+                || playerController.State is PlayerStomping)
+            {
+                directHit = true;
+                isDead = true;
+            }
+        }
+
+        // TODO: Have a check for stomp effect radius
+
+        if (isDead)
+        {
+            // Spawn the bubble effect at the enemy's position
+            if (deathEffectPrefab != null)
+            {
+                Instantiate(deathEffectPrefab,
+                    transform.position, Quaternion.identity);
+            }
+
+            // On stomping, restore the player's abilities and make the player jump
+            if (directHit)
+            {
+                playerController.RefreshAirUses();
+                playerController.SwitchState(new PlayerJumping());
+                playerController.ResetHorizontalSpeed();
+            }
+            
+            Defeated.Invoke(ScoringActions.Kill);
+            Destroy(gameObject);
+        }
+    }
+}

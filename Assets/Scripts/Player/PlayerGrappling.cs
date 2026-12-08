@@ -18,11 +18,14 @@ public class PlayerGrappling : IPlayerState
         player.CurrentSpeed = 0f;
         player.VerticalSpeed = 0f;
         player.LaunchVelocity = Vector3.zero;
+        player.GrappleCount--;
         
         if (player.GrappleLine != null)
         {
             player.GrappleLine.positionCount = 2;
         }
+
+        player.SignalScoreAction(ScoringActions.Grapple);
     }
 
     public override void StateCheck(PlayerController player)
@@ -30,17 +33,11 @@ public class PlayerGrappling : IPlayerState
         float distance = Vector3.Distance(player.transform.position, _grapplePoint);
 
         // Release if button is let go or if we reached the target point
-        if (!player.GrappleHeld || distance <= player.GrappleStopDistance)
+        if (!player.StyleActionHeld || distance <= player.GrappleStopDistance)
         {
             _hasReleased = true;
 
-            if (player.Controller.isGrounded)
-            {
-                player.SwitchState(new PlayerGrounded());
-                return;
-            }
-
-            player.SwitchState(new PlayerFalling());
+            player.SwitchState(new PlayerJumping());
             return;
         }
     }
@@ -58,6 +55,8 @@ public class PlayerGrappling : IPlayerState
             player.GrappleLine.SetPosition(0, player.transform.position);
             player.GrappleLine.SetPosition(1, _grapplePoint);
         }
+
+        player.SignalScoreActionPerSecond(ScoringActions.Grapple);
     }
 
     public override void StateExit(PlayerController player)
@@ -70,7 +69,7 @@ public class PlayerGrappling : IPlayerState
         if (_hasReleased)
         {
             player.LaunchVelocity = _currentGrappleDir * player.GrappleSpeed * player.MomentumCarryMultiplier;
-            player.VerticalSpeed = _currentGrappleDir.y * player.GrappleSpeed * player.MomentumCarryMultiplier;
+            //player.VerticalSpeed = _currentGrappleDir.y * player.GrappleSpeed * player.MomentumCarryMultiplier;
         }
     }
 }

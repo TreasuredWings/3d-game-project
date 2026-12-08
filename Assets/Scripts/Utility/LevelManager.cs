@@ -1,0 +1,150 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class LevelManager : MonoBehaviour
+{
+    public static LevelManager inst;
+
+    [Header("Level Details")]
+    public string LevelNumber = "1";
+    public string LevelName = "Default";
+    public string LevelDescription = "This is a default description for a level. Good luck!";
+
+    [Header("Time Ranks, from C to S")]
+    public float[] TimeRanks = {30f, 20f, 15f, 10f};
+
+    [Header("Style Ranks, from C to S")]
+    public int[] StyleRanks = {100, 300, 500, 1000};
+
+    [Header("Player Settings")]
+    public bool[] EnabledStyles = {true, true, true, true};
+    public bool EnableGroundRefresh = true;
+
+    [Header("Object References")]
+    public PlayerController Player;
+    public CameraController Camera;
+    public Timer TimerRef;
+    public StyleGrader StyleGraderRef;
+    public GameObject StartCanvasObj;
+    public GameObject GameHudObj;
+    public GameObject EndCanvasObj;
+    public GameObject PauseCanvasObj;
+    public GameObject DeadCanvasObj;
+
+    private StartScreen _startScreen;
+    private EndScreen _endScreen;
+
+    // Hide the start screen, unfreeze the game, start the timer
+    public void BeginLevel()
+    {
+        SetCanvas(1);
+        Time.timeScale = 1;
+        InputManager.inst.LockCursor();
+        Camera.LookEnabled = true;
+        Player.EnablePlayer();
+        if (TimerRef != null) TimerRef.StartTimer();
+    }
+
+    // Stop the timer, freeze the game, show the end screen, grade the player
+    public void FinishLevel()
+    {
+        // End the player's current combo, stop the timer, freeze the game, show the end screen
+        if (StyleGraderRef != null) StyleGraderRef.ActionPerformed(ScoringActions.Land);
+        if (TimerRef != null) TimerRef.EndTimer();
+        Player.DisablePlayer();
+        Camera.LookEnabled = false;
+        InputManager.inst.UnlockCursor();
+        Time.timeScale = 0;
+        SetCanvas(2);
+
+        // Grading the player
+        int finalTimeRank = 4;
+        if (TimerRef != null) finalTimeRank = TimerRef.TimeRank;
+        int finalStyleRank = 4;
+        if (StyleGraderRef != null) finalStyleRank = StyleGraderRef.StyleRank;
+        int finalRank = (finalTimeRank + finalStyleRank) / 2;
+
+        // Tell the end screen script to update itself
+        _endScreen.UpdateResults(finalRank);
+    }
+
+    public void RestartLevel()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void PauseGame()
+    {
+        Camera.LookEnabled = false;
+        InputManager.inst.UnlockCursor();
+        Time.timeScale = 0;
+    }
+
+    public void ResumeGame()
+    {
+        Time.timeScale = 1;
+        InputManager.inst.UnlockCursor();
+        Camera.LookEnabled = true;
+    }
+
+    private void SetCanvas(int target)
+    {
+        StartCanvasObj.SetActive(false);
+        GameHudObj.SetActive(false);
+        EndCanvasObj.SetActive(false);
+        PauseCanvasObj.SetActive(false);
+        DeadCanvasObj.SetActive(false);
+        switch (target)
+        {
+            case 0:
+                StartCanvasObj.SetActive(true);
+                break;
+            default:
+            case 1:
+                GameHudObj.SetActive(true);
+                break;
+            case 2:
+                EndCanvasObj.SetActive(true);
+                break;
+            case 3:
+                PauseCanvasObj.SetActive(true);
+                break;
+            case 4:
+                DeadCanvasObj.SetActive(true);
+                break;
+        }
+    }
+
+    void Awake()
+    {
+        inst = this;
+    }
+
+    void Start()
+    {
+        // Warning messages
+        if (Player == null)
+        {
+            Debug.LogError("Error: LevelManager has no reference to a PlayerController!");
+        }
+        if (TimerRef == null)
+        {
+            Debug.LogWarning("Warning: LevelManager has no reference to a Timer. This level will not be timed.");
+        }
+        if (StyleGraderRef == null)
+        {
+            Debug.LogWarning("Warning: LevelManager has no reference to a StyleGrader. This level will not be scored.");
+        }
+
+        // Initialization
+        _startScreen = StartCanvasObj.GetComponent<StartScreen>();
+        _endScreen = EndCanvasObj.GetComponent<EndScreen>();
+        // TODO: Initialize pause screen script (pause screen needs to know the level details)
+        // Initialize 
+        SetCanvas(0);
+        _startScreen.UpdateIntro();
+        Camera.LookEnabled = false;
+        InputManager.inst.UnlockCursor();
+        Time.timeScale = 0;
+    }
+}
