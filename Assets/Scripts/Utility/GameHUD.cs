@@ -26,15 +26,14 @@ public class GameHUD : MonoBehaviour
     public void ChangeStyle(int newStyle)
     {
         _displayedStyle = newStyle;
-        int styleNum = _displayedStyle + 1;
-        string newText = "Style " + styleNum.ToString() + ": ";
+        string newText;
         if (_displayedStyle != -1)
         {
-            newText += StyleNames[_displayedStyle];
+            newText = StyleNames[_displayedStyle];
         }
         else
         {
-            newText += "None";
+            newText = "None";
         }
         StyleIndicator.text = newText;
     }

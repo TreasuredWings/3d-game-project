@@ -90,6 +90,11 @@ public class LevelManager : MonoBehaviour
         Camera.LookEnabled = true;
     }
 
+    public void Failed()
+    {
+        
+    }
+
     private void SetCanvas(int target)
     {
         StartCanvasObj.SetActive(false);

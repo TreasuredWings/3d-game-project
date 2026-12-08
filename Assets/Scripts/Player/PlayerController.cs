@@ -308,7 +308,8 @@ public class PlayerController : MonoBehaviour
         if (transform.position.y < 0)
         {
             // TODO: Instead of restarting the level, show the fail screen and let the player's click restart the level
-            LevelManager.inst.RestartLevel();
+            SwitchState(new PlayerInactive());
+            
         }
     }
     private void OnControllerColliderHit(ControllerColliderHit hit)
