@@ -104,7 +104,7 @@ public class LevelManager : MonoBehaviour
     {
         if (EnemyCount <= 0 && GemCount <= 0)
         {
-            GoalRef.OpenGoal();
+            if (GoalRef) GoalRef.OpenGoal();
         }
     }
 
@@ -232,7 +232,7 @@ public class LevelManager : MonoBehaviour
         // If goal is required, lock the goal
         if (KillAllEnemies || CollectAllGems)
         {
-            GoalRef.LockGoal();
+            if (GoalRef) GoalRef.LockGoal();
         }
 
         SetCanvas(0);

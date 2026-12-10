@@ -1,13 +1,26 @@
 using UnityEngine;
 using TMPro;
 using System;
+using UnityEngine.UI;
 
 public class GameHUD : MonoBehaviour
 {
     public string[] StyleNames;
 
+    [Header("Toggles")]
+    public bool ShowSpedometer = false;
+
+    [Header("Visual References")]
+    public Texture HealthFull;
+    public Texture HealthEmpty;
+    public ColorSetSO StyleColors;
+    public ColorSetSO RankColors;
+
     [Header("Canvas Object References")]
+    public RawImage[] HealthIcons;
     public TextMeshProUGUI StyleIndicator;
+    public TextMeshProUGUI EnemyIndicator;
+    public TextMeshProUGUI GemIndicator;
     public TextMeshProUGUI TimeRank;
     public TextMeshProUGUI TimeDisplay;
     public TextMeshProUGUI StyleRank;
@@ -22,6 +35,8 @@ public class GameHUD : MonoBehaviour
     // Private variables
     private int _displayedStyle = -1;
     private char[] _ranks = {'D','C','B','A','S'};
+    private bool _enemiesDone = false;
+    private bool _gemsDone = false;
 
     public void ChangeStyle(int newStyle)
     {
@@ -36,17 +51,37 @@ public class GameHUD : MonoBehaviour
             newText = "None";
         }
         StyleIndicator.text = newText;
+        if (newStyle == -1)
+        {
+            StyleIndicator.color = Color.black;
+        }
+        else
+        {
+            StyleIndicator.color = StyleColors.Color[_displayedStyle + 1];
+        }
     }
 
     public void UpdateStyleDisplay(int newPoints, int newRank)
     {
         StylePoints.text = newPoints.ToString();
         StyleRank.text = _ranks[newRank].ToString();
+        StyleRank.color = RankColors.Color[newRank];
     }
 
     public void UpdateHealthDisplay(int newHealth)
     {
-        
+        for (int i = 0; i < 3; i++)
+        {
+            if (i < newHealth)
+            {
+                HealthIcons[i].texture = HealthFull;
+                HealthIcons[i].color = StyleColors.Color[_displayedStyle + 1];
+            }
+            else
+            {
+                HealthIcons[i].texture = HealthEmpty;
+            }
+        }
     }
 
     public void UpdateSpeedometer(float speed)
@@ -58,6 +93,36 @@ public class GameHUD : MonoBehaviour
     {
         TimeDisplay.text = newTime.ToString(@"mm\:ss\.fff");
         TimeRank.text = _ranks[newRank].ToString();
+        TimeRank.color = RankColors.Color[newRank];
+    }
+
+    public void UpdateObjectives(int enemyCount, int gemCount)
+    {
+        if (_enemiesDone && _gemsDone)
+        {
+            EnemyIndicator.text = "Exit Open!";
+        }
+
+        if (enemyCount <= 0 && !_enemiesDone)
+        {
+            EnemyIndicator.text = "";
+            GemIndicator.rectTransform.position += new Vector3(0, -100, 0);
+            _enemiesDone = true;
+        }
+        else if (!_enemiesDone)
+        {
+            EnemyIndicator.text = "Enemies: " + enemyCount;
+        }
+
+        if (gemCount <= 0 && !_gemsDone)
+        {
+            GemIndicator.text = "";
+            _gemsDone = true;
+        }
+        else if (!_gemsDone)
+        {
+            GemIndicator.text = "Gems: " + gemCount;
+        }
     }
 
     // Update is called once per frame
@@ -68,8 +133,9 @@ public class GameHUD : MonoBehaviour
             ChangeStyle(Player.CurrentStyle);
         }
         
-        UpdateHealthDisplay(3);
-        UpdateSpeedometer(Player.CurrentSpeed);
+        UpdateHealthDisplay(Player.Health);
+        UpdateObjectives(LevelManager.inst.EnemyCount, LevelManager.inst.GemCount);
+        if (ShowSpedometer) UpdateSpeedometer(Player.CurrentSpeed);
         if (StyleGraderRef != null) UpdateStyleDisplay(StyleGraderRef.GetScoreInt(), StyleGraderRef.StyleRank);
         if (TimerRef != null) UpdateTimeDisplay(TimerRef.GetTimeSpan(), TimerRef.TimeRank);
     }
@@ -88,5 +154,7 @@ public class GameHUD : MonoBehaviour
         {
             Debug.LogWarning("Warning: GameHUD has no reference to a StyleGrader, score will not update.");
         }
+
+        Speedometer.gameObject.SetActive(ShowSpedometer);
     }
 }

@@ -57,12 +57,12 @@ public class PlayerController : MonoBehaviour
     public float MomentumCarryMultiplier = 1.0f;
     public float MomentumDrag = 2.5f;
 
-
     [Header("Component References")]
     public Transform Camera;
     public CharacterController Controller;
     public LineRenderer GrappleLine;
     public GameObject Body;
+    public ColorSetSO StyleColors;
 
     [Header("Events")]
     public StyleEventSO StyleEvent;

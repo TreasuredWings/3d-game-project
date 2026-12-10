@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4765946937671487605}
   - component: {fileID: 8558897546103633860}
   - component: {fileID: 4820469349910694340}
+  - component: {fileID: 2587157406495600283}
   - component: {fileID: 4062792435762607854}
   - component: {fileID: 3942379843210412399}
   - component: {fileID: 6584285333514958948}
@@ -93,7 +94,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &4062792435762607854
+--- !u!65 &2587157406495600283
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -114,6 +115,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.5, y: 1.5, z: 1.5}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!65 &4062792435762607854
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2673359665992226667}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &3942379843210412399
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129,8 +151,8 @@ MonoBehaviour:
   player: {fileID: 0}
   projectilePrefab: {fileID: 7354527617416971523, guid: 298f605931fd10a48a8c75571f5e9f59, type: 3}
   deathEffectPrefab: {fileID: 6815545178319872796, guid: b4209963b079e7d49b654450d9bfe6ab, type: 3}
-  shootInterval: 2
-  projectileSpeed: 15
+  shootInterval: 1
+  projectileSpeed: 30
   detectionRange: 25
   StyleEvent: {fileID: 11400000, guid: cf9818b5277fe2f4db88bdefd2c14147, type: 2}
 --- !u!54 &6584285333514958948

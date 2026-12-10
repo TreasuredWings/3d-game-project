@@ -24,6 +24,7 @@ public class EnemyController : MonoBehaviour
         {
             player = PlayerController.inst.transform;
         }
+        timer = shootInterval / 2;
     }
 
     void Update()
@@ -33,7 +34,7 @@ public class EnemyController : MonoBehaviour
         // Stop shooting if the player is hidden or out of range
         if (!CanSeePlayer())
         {
-            timer = 0f;
+            timer = shootInterval / 2;
             return;
         }
 
@@ -83,7 +84,7 @@ public class EnemyController : MonoBehaviour
         if (projectilePrefab == null) return;
 
         Vector3 spawnPosition = transform.position
-            + transform.forward * 1f;
+            + transform.forward * 1.5f;
 
         Vector3 direction =
             (player.position - spawnPosition).normalized;

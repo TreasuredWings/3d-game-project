@@ -270,6 +270,7 @@ MonoBehaviour:
   FinalStyleRank: {fileID: 7234481855986516845}
   FinalPoints: {fileID: 4362603890520079847}
   FinalRank: {fileID: 6978797731785731561}
+  RankColors: {fileID: 11400000, guid: e6f9d0e56f8a7a14da48d6a8308f4230, type: 2}
 --- !u!1 &746601402442549876
 GameObject:
   m_ObjectHideFlags: 0

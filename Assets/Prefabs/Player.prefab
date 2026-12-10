@@ -311,7 +311,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 125202e18c588b042aee578a3e52c672, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -411,7 +411,7 @@ MonoBehaviour:
   Immune: 0
   TopSpeed: 15
   Acceleration: 60
-  Deceleration: 60
+  Deceleration: 100
   JumpHeight: 5
   RisingGravity: 50
   FallingGravity: 75
@@ -443,6 +443,7 @@ MonoBehaviour:
   Controller: {fileID: 6241381592490433023}
   GrappleLine: {fileID: 5637316099930684905}
   Body: {fileID: 7499971738248978354}
+  StyleColors: {fileID: 11400000, guid: 9153fc9993af87c49b2f7f7a0ff702bf, type: 2}
   StyleEvent: {fileID: 11400000, guid: cf9818b5277fe2f4db88bdefd2c14147, type: 2}
   ScoreAction:
     m_PersistentCalls:
