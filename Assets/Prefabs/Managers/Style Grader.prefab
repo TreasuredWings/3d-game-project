@@ -47,3 +47,4 @@ MonoBehaviour:
   StaleLimit: 5
   StaleFactor: 0.6
   BaseScores: 00000000c8000000c8000000c8000000c8000000640000006400000064000000640000000cfeffff
+  StyleEvent: {fileID: 11400000, guid: cf9818b5277fe2f4db88bdefd2c14147, type: 2}

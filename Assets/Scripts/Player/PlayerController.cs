@@ -65,6 +65,7 @@ public class PlayerController : MonoBehaviour
     public GameObject Body;
 
     [Header("Events")]
+    public StyleEventSO StyleEvent;
     public UnityEvent<ScoringActions> ScoreAction = new UnityEvent<ScoringActions>();
     public UnityEvent<ScoringActions> ScoreActionPerSecond = new UnityEvent<ScoringActions>();
 
@@ -207,12 +208,12 @@ public class PlayerController : MonoBehaviour
 
     public void SignalScoreAction(ScoringActions action)
     {
-        ScoreAction?.Invoke(action);
+        StyleEvent?.SignalAction(action);
     }
 
     public void SignalScoreActionPerSecond(ScoringActions action)
     {
-        ScoreActionPerSecond?.Invoke(action);
+        StyleEvent?.SignalPerSecond(action);
     }
 
     public void Hurt(int damage, Vector3 fromDir)

@@ -1,9 +1,7 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
-public enum ScoringActions {Jump, Ascend, Dash, Stomp, Grapple, Kill, Break, Refresh, Land, Hit}
+public enum ScoringActions {Jump, Ascend, Dash, Stomp, Grapple, Kill, Land, Hit}
 
 public class StyleGrader : MonoBehaviour
 {
@@ -12,7 +10,11 @@ public class StyleGrader : MonoBehaviour
     [Header("Scoring Parameters")]
     public int StaleLimit = 5;
     public float StaleFactor = 0.6f;
-    public int[] BaseScores = {0, 200, 200, 200, 200, 100, 100, 100, 100, -1000};
+    public int[] BaseScores = {0, 200, 200, 200, 200, 100, 100, -1000};
+    public int ComboCountRequired = 4;
+
+    [Header("Scriptable Object Reference")]
+    public StyleEventSO StyleEvent;
 
     public float Score {get; private set;} = 0;
 
@@ -62,23 +64,26 @@ public class StyleGrader : MonoBehaviour
         }
         float toAdd = BaseScores[(int) action] * StaleMult;
         Score += toAdd;
-        Debug.Log("+" + toAdd);
+        Debug.Log(action.ToString() + " +" + toAdd);
     }
 
     // Add the action to the combo list. If it ends the combo, cash out the combo based on length.
     private void AddToCombo(ScoringActions action)
     {
         _comboList.Add(action);
-        ComboMult += 0.1f;
+        if (_comboList.Count > ComboCountRequired)
+        {
+            ComboMult += 0.1f;
+        }
         if (action == ScoringActions.Land)
         {
-            if (_comboList.Count > 2)
+            if (_comboList.Count >= ComboCountRequired)
             {
                 float toAdd = BaseScores[(int) action] * ComboMult;
                 Score += toAdd;
                 Debug.Log("Combo Ended, Count " + _comboList.Count + ", Mult " + ComboMult + ", +" + toAdd);
             }
-            ComboMult = 0.7f;
+            ComboMult = 1f;
             _comboList.Clear();
         }
     }
@@ -105,26 +110,21 @@ public class StyleGrader : MonoBehaviour
         inst = this;
     }
 
+    void Start()
+    {
+        
+    }
+
     void OnEnable()
     {
-        if (!_player)
-        {
-            _player = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
-        }
-        if (_player)
-        {
-            _player.ScoreAction.AddListener(ActionPerformed);
-        }
-
-        // TODO: Subscribe to enemies, breakable walls, refresh crystals, etc (?)
+        StyleEvent.ActionPerformed.AddListener(ActionPerformed);
+        StyleEvent.PointsPerSecond.AddListener(PointsPerSecond);
     }
 
     void OnDisable()
     {
-        if (_player)
-        {
-            _player.ScoreAction.RemoveListener(ActionPerformed);
-        }
+        StyleEvent.ActionPerformed.RemoveListener(ActionPerformed);
+        StyleEvent.PointsPerSecond.RemoveListener(PointsPerSecond);
     }
 
     // Update is called once per frame

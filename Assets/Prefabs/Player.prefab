@@ -443,6 +443,7 @@ MonoBehaviour:
   Controller: {fileID: 6241381592490433023}
   GrappleLine: {fileID: 5637316099930684905}
   Body: {fileID: 7499971738248978354}
+  StyleEvent: {fileID: 11400000, guid: cf9818b5277fe2f4db88bdefd2c14147, type: 2}
   ScoreAction:
     m_PersistentCalls:
       m_Calls: []

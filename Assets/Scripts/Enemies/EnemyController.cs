@@ -13,7 +13,7 @@ public class EnemyController : MonoBehaviour
     public float projectileSpeed = 15f;
     public float detectionRange = 25f;
 
-    public UnityEvent<ScoringActions> Defeated;
+    public StyleEventSO StyleEvent;
 
     private float timer;
     private bool isDead;
@@ -139,7 +139,8 @@ public class EnemyController : MonoBehaviour
                 playerController.ResetHorizontalSpeed();
             }
             
-            Defeated.Invoke(ScoringActions.Kill);
+            StyleEvent?.SignalAction(ScoringActions.Kill);
+            LevelManager.inst.EnemyKilled();
             Destroy(gameObject);
         }
     }

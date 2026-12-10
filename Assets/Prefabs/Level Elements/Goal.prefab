@@ -127,3 +127,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19b73b016757ccc4380c2a97041aeb98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  OpenGoalMat: {fileID: 2100000, guid: fb68fd8676218e842964b65d742ba860, type: 2}
+  LockedGoalMat: {fileID: 2100000, guid: c1ff73b931d07634e8721a6895e50c2c, type: 2}
+  Mesh: {fileID: 3706572976768270516}

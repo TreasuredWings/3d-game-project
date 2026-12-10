@@ -1,5 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class LevelManager : MonoBehaviour
 {
@@ -12,6 +13,8 @@ public class LevelManager : MonoBehaviour
     public int LevelNumber = 1;
     public string LevelName = "Default";
     public string LevelDescription = "This is a default description for a level. Good luck!";
+    public bool KillAllEnemies = false;
+    public bool CollectAllGems = false;
 
     [Header("Time Ranks, from C to S")]
     public float[] TimeRanks = {30f, 20f, 15f, 10f};
@@ -26,6 +29,7 @@ public class LevelManager : MonoBehaviour
     [Header("Object References")]
     public PlayerController Player;
     public CameraController Camera;
+    public Goal GoalRef;
     public Timer TimerRef;
     public StyleGrader StyleGraderRef;
     public GameObject StartCanvasObj;
@@ -33,6 +37,10 @@ public class LevelManager : MonoBehaviour
     public GameObject EndCanvasObj;
     public GameObject PauseCanvasObj;
     public GameObject DeadCanvasObj;
+
+    // Hidden publics
+    public int EnemyCount {get; private set;} = 0;
+    public int GemCount {get; private set;} = 0;
 
     private StartScreen _startScreen;
     private EndScreen _endScreen;
@@ -72,6 +80,32 @@ public class LevelManager : MonoBehaviour
 
         // Tell the end screen script to update itself
         _endScreen.UpdateResults(finalRank);
+    }
+
+    public void EnemyKilled()
+    {
+        EnemyCount--;
+        if (KillAllEnemies)
+        {
+            CheckGoal();
+        }
+    }
+
+    public void GemCollected()
+    {
+        GemCount--;
+        if (CollectAllGems)
+        {
+            CheckGoal();
+        }
+    }
+
+    public void CheckGoal()
+    {
+        if (EnemyCount <= 0 && GemCount <= 0)
+        {
+            GoalRef.OpenGoal();
+        }
     }
 
     public void RestartLevel()
@@ -176,16 +210,35 @@ public class LevelManager : MonoBehaviour
             Camera.LookEnabled = true;
             Player.EnablePlayer();
             GameManager.inst.State = GameState.Game;
+            return;
         }
-        else
+
+        _startScreen = StartCanvasObj.GetComponent<StartScreen>();
+        _endScreen = EndCanvasObj.GetComponent<EndScreen>();
+
+        // Checking for level conditions
+        if (KillAllEnemies)
         {
-            _startScreen = StartCanvasObj.GetComponent<StartScreen>();
-            _endScreen = EndCanvasObj.GetComponent<EndScreen>();
-            SetCanvas(0);
-            _startScreen.UpdateIntro();
-            Camera.LookEnabled = false;
-            InputManager.inst.UnlockCursor();
-            Time.timeScale = 0;
+            GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemies");
+            EnemyCount = enemies.Count();
         }
+        
+        if (CollectAllGems)
+        {
+            GameObject[] gems = GameObject.FindGameObjectsWithTag("Gems");
+            GemCount = gems.Count();
+        }
+
+        // If goal is required, lock the goal
+        if (KillAllEnemies || CollectAllGems)
+        {
+            GoalRef.LockGoal();
+        }
+
+        SetCanvas(0);
+        _startScreen.UpdateIntro();
+        Camera.LookEnabled = false;
+        InputManager.inst.UnlockCursor();
+        Time.timeScale = 0;
     }
 }
