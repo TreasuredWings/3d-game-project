@@ -20,7 +20,8 @@ public class PlayerController : MonoBehaviour
     public float TerminalVelocity = 80f;
 
     [Header("Style Parameters")]
-    public bool[] UsableStyles = {true, true, true, true};
+    public int CurrentStageNumber = 1;
+    public bool[] UsableStyles = {true, false, false, false};
     public int AirUses = 1;
     public bool RefreshOnGround = true;
 
@@ -153,7 +154,7 @@ public class PlayerController : MonoBehaviour
 
         // Handle style changes
         int newStyle = InputManager.inst.GetStyleSwitchNumber();
-        if (newStyle != -1)
+        if (newStyle != -1 && newStyle < UsableStyles.Length && UsableStyles[newStyle])
         {
             CurrentStyle = newStyle;
         }
@@ -204,8 +205,29 @@ public class PlayerController : MonoBehaviour
         _healthRef.Immune = value;
     }
 
+    public void ApplyStageUnlocks()
+    {
+        int highestStage = PlayerPrefs.GetInt("HighestUnlockedStage", 1);
+        if (CurrentStageNumber > highestStage)
+        {
+            highestStage = CurrentStageNumber;
+            PlayerPrefs.SetInt("HighestUnlockedStage", highestStage);
+            PlayerPrefs.Save();
+        }
+
+        // Index 0 = SuperJump (1-1), Index 1 = Dash (1-2), Index 2 = Stomp (1-3), Index 3 = Grapple (1-4)
+        if (UsableStyles.Length >= 4)
+        {
+            UsableStyles[0] = (highestStage >= 1);
+            UsableStyles[1] = (highestStage >= 2);
+            UsableStyles[2] = (highestStage >= 3);
+            UsableStyles[3] = (highestStage >= 4);
+        }
+    }
+    
     public void EnablePlayer()
     {
+        ApplyStageUnlocks();
         // Initialize unassigned variables
         RefreshAirUses();
 
@@ -286,4 +308,17 @@ public class PlayerController : MonoBehaviour
             LevelManager.inst.RestartLevel();
         }
     }
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        // Trigger shattering platforms when the player lands on top of them
+        if (hit.normal.y > 0.5f)
+        {
+            ShatteringPlatforms platform = hit.collider.GetComponent<ShatteringPlatforms>();
+            if (platform != null)
+            {
+                platform.TriggerShatter();
+            }
+        }
+    }
+
 }

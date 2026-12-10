@@ -560,7 +560,7 @@ PrefabInstance:
     - target: {fileID: 7312629215669882251, guid: 32d4927999b2aa044bedc47f27b22664, type: 3}
       propertyPath: StyleAction
       value: 
-      objectReference: {fileID: 3507958179459684596, guid: 405e0ade6a672b3498761152fada11cd, type: 3}
+      objectReference: {fileID: 5309288680473880277, guid: 405e0ade6a672b3498761152fada11cd, type: 3}
     - target: {fileID: 8400651269383328487, guid: 32d4927999b2aa044bedc47f27b22664, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1041,6 +1041,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e774d695a18e8547abb3e0b655dbc18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StyleGrader
+--- !u!1 &1399246568 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3072582784359069476, guid: a5c3df448b2adb04680f57b56c6b5047, type: 3}
+  m_PrefabInstance: {fileID: 4901931468102162315}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1456278969 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 645567989224124432, guid: c1b2ba471dddbdc4390a2e4bd95c73fa, type: 3}
@@ -1337,6 +1342,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4945932125791607778, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: currentHealth
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
       propertyPath: Camera
       value: 
@@ -1344,6 +1353,10 @@ PrefabInstance:
     - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
       propertyPath: DashSpeed
       value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
+      propertyPath: CurrentStageNumber
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 6449107588872117372, guid: 1dfb6bee92cdb1143957a06c86c403d3, type: 3}
       propertyPath: ScoreAction.m_PersistentCalls.m_Calls.Array.size
@@ -2107,6 +2120,14 @@ PrefabInstance:
       propertyPath: EndCanvasObj
       value: 
       objectReference: {fileID: 1096937084}
+    - target: {fileID: 7964488268723667635, guid: b19b7278f933eb548b81716afd7b25ea, type: 3}
+      propertyPath: DeadCanvasObj
+      value: 
+      objectReference: {fileID: 1399246568}
+    - target: {fileID: 7964488268723667635, guid: b19b7278f933eb548b81716afd7b25ea, type: 3}
+      propertyPath: PauseCanvasObj
+      value: 
+      objectReference: {fileID: 1399246568}
     - target: {fileID: 7964488268723667635, guid: b19b7278f933eb548b81716afd7b25ea, type: 3}
       propertyPath: StartCanvasObj
       value: 
