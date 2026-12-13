@@ -1,11 +1,9 @@
-using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class CameraController : MonoBehaviour
 {
     public Transform target;
-    public float lookSpeed = 3f;
+    public float lookSensitivity = 3f;
     public Vector3 Offset;
     public float verticalLowerBoundAngle = 0f;
     public float verticalUpperBoundAngle = 80f;
@@ -23,7 +21,7 @@ public class CameraController : MonoBehaviour
         // Get a look vector from input manager
         _lookVector = InputManager.inst.GetLookVector();
         // Increase the speed by the look speed and adjust for framerate
-        _lookVector = _lookVector * lookSpeed * Time.deltaTime;
+        _lookVector = _lookVector * lookSensitivity * Time.deltaTime;
         // Add the look delta to the look vector
         _lookAngle += _lookVector;
         // Clamp the look's vertical angle to the bounds

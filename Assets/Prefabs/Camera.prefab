@@ -138,7 +138,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
   target: {fileID: 0}
-  lookSpeed: 250
+  lookSensitivity: 400
   Offset: {x: 0, y: 1.5, z: 0}
   verticalLowerBoundAngle: -80
   verticalUpperBoundAngle: 80

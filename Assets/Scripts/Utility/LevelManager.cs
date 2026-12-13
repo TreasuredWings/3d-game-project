@@ -48,6 +48,7 @@ public class LevelManager : MonoBehaviour
     // Hide the start screen, unfreeze the game, start the timer
     public void BeginLevel()
     {
+        Player.UsableStyles = EnabledStyles;
         Debug.Log("Was clicked");
         GameManager.inst.State = GameState.Game;
         SetCanvas(1);
@@ -56,6 +57,7 @@ public class LevelManager : MonoBehaviour
         Camera.LookEnabled = true;
         Player.EnablePlayer();
         if (TimerRef != null) TimerRef.StartTimer();
+        CheckGoal();
     }
 
     // Stop the timer, freeze the game, show the end screen, grade the player

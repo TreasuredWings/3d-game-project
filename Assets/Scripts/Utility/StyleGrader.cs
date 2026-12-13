@@ -12,6 +12,7 @@ public class StyleGrader : MonoBehaviour
     public float StaleFactor = 0.6f;
     public int[] BaseScores = {0, 200, 200, 200, 200, 100, 100, -1000};
     public int ComboCountRequired = 4;
+    public float ComboMultIncrease = 0.2f;
 
     [Header("Scriptable Object Reference")]
     public StyleEventSO StyleEvent;
@@ -73,7 +74,7 @@ public class StyleGrader : MonoBehaviour
         _comboList.Add(action);
         if (_comboList.Count > ComboCountRequired)
         {
-            ComboMult += 0.1f;
+            ComboMult += ComboMultIncrease;
         }
         if (action == ScoringActions.Land)
         {
@@ -90,11 +91,12 @@ public class StyleGrader : MonoBehaviour
 
     private void GradeCheck()
     {
-        if (StyleRank < 4 && Score >= LevelManager.inst.StyleRanks[StyleRank])
+        while (StyleRank < 4 && Score >= LevelManager.inst.StyleRanks[StyleRank])
         {
             StyleRank++;
         }
-        else if (StyleRank > 0 && Score < LevelManager.inst.StyleRanks[StyleRank - 1])
+        
+        while (StyleRank > 0 && Score < LevelManager.inst.StyleRanks[StyleRank - 1])
         {
             StyleRank--;
         }

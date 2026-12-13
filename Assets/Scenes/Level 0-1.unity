@@ -322,7 +322,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7141853491679421908, guid: 57b94055b21e3fe44b736dd9e433e326, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -826,6 +826,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1001 &1025030811
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1685373126192760000, guid: cafdc1d66148b2aa6a000172dceb06d2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.22703
+      objectReference: {fileID: 0}
+    - target: {fileID: 1685373126192760000, guid: cafdc1d66148b2aa6a000172dceb06d2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 60.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1685373126192760000, guid: cafdc1d66148b2aa6a000172dceb06d2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 6.48298
+      objectReference: {fileID: 0}
+    - target: {fileID: 1685373126192760000, guid: cafdc1d66148b2aa6a000172dceb06d2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1685373126192760000, guid: cafdc1d66148b2aa6a000172dceb06d2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1685373126192760000, guid: cafdc1d66148b2aa6a000172dceb06d2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1685373126192760000, guid: cafdc1d66148b2aa6a000172dceb06d2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1685373126192760000, guid: cafdc1d66148b2aa6a000172dceb06d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1685373126192760000, guid: cafdc1d66148b2aa6a000172dceb06d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1685373126192760000, guid: cafdc1d66148b2aa6a000172dceb06d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8735455255228187395, guid: cafdc1d66148b2aa6a000172dceb06d2, type: 3}
+      propertyPath: m_Name
+      value: Game Manager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cafdc1d66148b2aa6a000172dceb06d2, type: 3}
 --- !u!1 &1096937084 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 423616306467768385, guid: e25f8d06cb5ba6d4dab7c1010dea5d6d, type: 3}
@@ -2060,3 +2117,4 @@ SceneRoots:
   - {fileID: 1832779300}
   - {fileID: 7171074871698427102}
   - {fileID: 401421848}
+  - {fileID: 1025030811}
