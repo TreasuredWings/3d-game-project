@@ -50,6 +50,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("Grapple Hook Parameters")]
     public LayerMask GrappleableLayer;
+    public LayerMask EnemyLayer;
     public float GrappleMaxDistance = 50f;
     public float GrappleSpeed = 35f;
     public float GrappleStopDistance = 1.5f;
@@ -63,6 +64,7 @@ public class PlayerController : MonoBehaviour
     public LineRenderer GrappleLine;
     public GameObject Body;
     public ColorSetSO StyleColors;
+    public GameObject StompWave;
 
     [Header("Events")]
     public StyleEventSO StyleEvent;
@@ -143,7 +145,12 @@ public class PlayerController : MonoBehaviour
 
     public Vector3 TryStartGrapple()
     {
-        if (Physics.SphereCast(Camera.position, GrappleAimRadius, Camera.forward, out RaycastHit hit, GrappleMaxDistance, GrappleableLayer, QueryTriggerInteraction.Collide))
+        RaycastHit hit;
+        if (Physics.SphereCast(Camera.position, GrappleAimRadius, Camera.forward, out hit, GrappleMaxDistance, GrappleableLayer, QueryTriggerInteraction.Collide))
+        {
+            return hit.collider.bounds.center;
+        }
+        if (Physics.SphereCast(Camera.position, GrappleAimRadius, Camera.forward, out hit, GrappleMaxDistance, EnemyLayer, QueryTriggerInteraction.Collide))
         {
             return hit.collider.bounds.center;
         }
@@ -216,6 +223,11 @@ public class PlayerController : MonoBehaviour
         StyleEvent?.SignalPerSecond(action);
     }
 
+    public void SpawnObject(GameObject obj)
+    {
+        Instantiate(obj, transform.position, transform.rotation);
+    }
+
     public void Hurt(int damage, Vector3 fromDir)
     {
         if (!Immune)
@@ -242,30 +254,9 @@ public class PlayerController : MonoBehaviour
         SwitchState(new PlayerDying());
         LevelManager.inst.Failed();
     }
-
-    public void ApplyStageUnlocks()
-    {
-        int highestStage = PlayerPrefs.GetInt("HighestUnlockedStage", 1);
-        if (CurrentStageNumber > highestStage)
-        {
-            highestStage = CurrentStageNumber;
-            PlayerPrefs.SetInt("HighestUnlockedStage", highestStage);
-            PlayerPrefs.Save();
-        }
-
-        // Index 0 = SuperJump (1-1), Index 1 = Dash (1-2), Index 2 = Stomp (1-3), Index 3 = Grapple (1-4)
-        if (UsableStyles.Length >= 4)
-        {
-            UsableStyles[0] = (highestStage >= 1);
-            UsableStyles[1] = (highestStage >= 2);
-            UsableStyles[2] = (highestStage >= 3);
-            UsableStyles[3] = (highestStage >= 4);
-        }
-    }
     
     public void EnablePlayer()
     {
-        ApplyStageUnlocks();
         // Initialize unassigned variables
         RefreshAirUses();
 

@@ -106,19 +106,24 @@ public class EnemyController : MonoBehaviour
     {
         if (isDead) return;
 
-        PlayerController playerController = other.GetComponent<PlayerController>();
-
+        PlayerController playerController = null;
         bool directHit = false;
 
-        if (playerController != null)
+        if (other.CompareTag("Player"))
         {
-            if (playerController.transform.position.y >= transform.position.y
+            playerController = other.GetComponent<PlayerController>();
+            if ( ( playerController.transform.position.y >= transform.position.y && playerController.State is PlayerFalling )
                 || playerController.State is PlayerDashing
-                || playerController.State is PlayerStomping)
+                || playerController.State is PlayerStomping
+                || playerController.State is PlayerGrappling)
             {
                 directHit = true;
                 isDead = true;
             }
+        }
+        else if (other.CompareTag("Player Hitbox"))
+        {
+            isDead = true;
         }
 
         // TODO: Have a check for stomp effect radius
@@ -136,7 +141,14 @@ public class EnemyController : MonoBehaviour
             if (directHit)
             {
                 playerController.RefreshAirUses();
-                playerController.SwitchState(new PlayerJumping());
+                if (!(playerController.State is PlayerStomping)) 
+                {
+                    playerController.SwitchState(new PlayerJumping());
+                }
+                else
+                {
+                    playerController.SwitchState(new PlayerStomping());
+                }
                 playerController.ResetHorizontalSpeed();
             }
             

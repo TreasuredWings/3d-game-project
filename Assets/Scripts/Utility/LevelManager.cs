@@ -48,7 +48,6 @@ public class LevelManager : MonoBehaviour
     // Hide the start screen, unfreeze the game, start the timer
     public void BeginLevel()
     {
-        Player.UsableStyles = EnabledStyles;
         Debug.Log("Was clicked");
         GameManager.inst.State = GameState.Game;
         SetCanvas(1);
@@ -217,6 +216,9 @@ public class LevelManager : MonoBehaviour
 
         _startScreen = StartCanvasObj.GetComponent<StartScreen>();
         _endScreen = EndCanvasObj.GetComponent<EndScreen>();
+
+        // Set usable styles
+        Player.UsableStyles = EnabledStyles;
 
         // Checking for level conditions
         if (KillAllEnemies)

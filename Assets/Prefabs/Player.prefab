@@ -420,6 +420,7 @@ MonoBehaviour:
   HurtTime: 0.5
   HurtKnockup: 2.5
   HurtKnockback: 10
+  CurrentStageNumber: 1
   UsableStyles: 01010101
   AirUses: 1
   RefreshOnGround: 1
@@ -433,6 +434,9 @@ MonoBehaviour:
   GrappleableLayer:
     serializedVersion: 2
     m_Bits: 64
+  EnemyLayer:
+    serializedVersion: 2
+    m_Bits: 256
   GrappleMaxDistance: 50
   GrappleSpeed: 35
   GrappleStopDistance: 1.5
@@ -444,6 +448,7 @@ MonoBehaviour:
   GrappleLine: {fileID: 5637316099930684905}
   Body: {fileID: 7499971738248978354}
   StyleColors: {fileID: 11400000, guid: 9153fc9993af87c49b2f7f7a0ff702bf, type: 2}
+  StompWave: {fileID: 1027596614144365430, guid: 9dd9b53a803e9e44cb81c6d238203021, type: 3}
   StyleEvent: {fileID: 11400000, guid: cf9818b5277fe2f4db88bdefd2c14147, type: 2}
   ScoreAction:
     m_PersistentCalls:

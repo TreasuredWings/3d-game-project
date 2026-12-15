@@ -7,9 +7,11 @@ public class ShatteringPlatforms : MonoBehaviour
     [Header("Timing Settings")]
     public float timeBeforeShatter = 1.2f; // Seconds after stepping on it
     public float respawnDelay = 4f;        // Seconds before glass reforms
+    public bool respawnFlag = true;
 
     [Header("Shake Settings")]
     public bool shakeBeforeShatter = true;
+    public float shakeTime = 1f;
     public float shakeIntensity = 0.05f;
 
     [Header("Shatter Shard Settings")]
@@ -45,7 +47,7 @@ public class ShatteringPlatforms : MonoBehaviour
         float elapsed = 0f;
         while (elapsed < timeBeforeShatter)
         {
-            if (shakeBeforeShatter)
+            if (shakeBeforeShatter && elapsed >= timeBeforeShatter - shakeTime)
             {
                 Vector3 randomOffset = Random.insideUnitSphere * shakeIntensity;
                 randomOffset.y = 0f;
@@ -63,7 +65,15 @@ public class ShatteringPlatforms : MonoBehaviour
         SpawnGlassShards();
 
         // 3. Wait to respawn
-        yield return new WaitForSeconds(respawnDelay);
+        if (respawnFlag)
+        {
+            yield return new WaitForSeconds(respawnDelay);
+        }
+        else
+        {
+            Destroy(gameObject);
+            yield break;
+        }
 
         // 4. Reform the glass platform
         meshRenderer.enabled = true;

@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class PlayerStomping : IPlayerState
 {
+    private bool _landed = false;
+
     public PlayerStomping()
     {
         
@@ -21,10 +23,12 @@ public class PlayerStomping : IPlayerState
         if (player.JumpActive)
         {
             player.SwitchState(new PlayerJumping());
+            return;
         }
 
         if (player.Controller.isGrounded)
         {
+            _landed = true;
             player.SwitchState(new PlayerGrounded());
             return;
         }
@@ -38,5 +42,9 @@ public class PlayerStomping : IPlayerState
     public override void StateExit(PlayerController player)
     {
         player.Immune = false;
+        if (_landed)
+        {
+            player.SpawnObject(player.StompWave);
+        }
     }
 }
