@@ -10,7 +10,10 @@ public class PlayerGrounded : IPlayerState
     public override void StateEnter(PlayerController player)
     {
         // Reset all style uses
-        player.RefreshAirUses();
+        if (player.RefreshOnGround)
+        {
+            player.RefreshAirUses();
+        }
 
         // Set new substate
         if (player.MoveInputActive)
@@ -21,8 +24,8 @@ public class PlayerGrounded : IPlayerState
         {
             player.SwitchSubState(new PlayerIdle());
         }
-        
-        Debug.Log("PlayerGrounded state entered");
+
+        player.SignalScoreAction(ScoringActions.Land);
     }
 
     public override void StateCheck(PlayerController player)
@@ -37,16 +40,24 @@ public class PlayerGrounded : IPlayerState
             return;
         }
 
-        if (player.CurrentStyle == 0 && player.StyleActionPressed && player.DashCount >= 1)
+        if (player.CurrentStyle == 0 && player.StyleActionPressed && player.SuperJumpCount > 0)
+        {
+            // Super jump
+            player.SwitchState(new PlayerSuperJumping());
+            return;
+        }
+        if (player.CurrentStyle == 1 && player.StyleActionPressed && player.DashCount > 0)
         {
             player.SwitchState(new PlayerDashing());
             return;
         }
-        if (player.CurrentStyle == 1 && player.StyleActionHeld && player.GlideTime > 0)
+        if (player.CurrentStyle == 2 && player.StyleActionPressed && player.StompCount > 0)
         {
-            // Gliding, dont do any changes
+            // Stomp
+            player.SwitchState(new PlayerStomping());
+            return;
         }
-        if (player.CurrentStyle == 2 && player.StyleActionPressed && player.GrappleCount > 0)
+        if (player.CurrentStyle == 3 && player.StyleActionPressed && player.GrappleCount > 0)
         {
             // Grapple hook
             Vector3 hitVector = player.TryStartGrapple();
@@ -55,10 +66,6 @@ public class PlayerGrounded : IPlayerState
                 player.SwitchState(new PlayerGrappling(hitVector));
                 return;
             }
-        }
-        if (player.CurrentStyle == 3)
-        {
-            // Wallrun
         }
 
         if (!player.Controller.isGrounded)

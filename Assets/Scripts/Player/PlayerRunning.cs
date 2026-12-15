@@ -10,7 +10,7 @@ public class PlayerRunning : IPlayerState
 
     public override void StateEnter(PlayerController player)
     {
-        //Debug.Log("PlayerRunning state entered");
+        
     }
 
     public override void StateCheck(PlayerController player)

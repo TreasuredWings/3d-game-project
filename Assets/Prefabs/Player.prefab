@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2690301481889247055}
   - component: {fileID: 7919133453207708377}
   - component: {fileID: 2049793781542214915}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FrontVisor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -104,9 +104,9 @@ GameObject:
   - component: {fileID: 2078749403087576845}
   - component: {fileID: 5637316099930684905}
   - component: {fileID: 6449107588872117372}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -183,7 +183,7 @@ TrailRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2284001420706802784}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -311,7 +311,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 125202e18c588b042aee578a3e52c672, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -407,31 +407,55 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d033c9078d7b1c2898f876cc46c0d18a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  MaxHealth: 3
+  Immune: 0
   TopSpeed: 15
   Acceleration: 60
-  Deceleration: 60
+  Deceleration: 100
   JumpHeight: 5
   RisingGravity: 50
-  FallingGravity: 80
+  FallingGravity: 75
   AirDeceleration: 30
+  TerminalVelocity: 75
+  HurtTime: 0.5
+  HurtKnockup: 2.5
+  HurtKnockback: 10
+  CurrentStageNumber: 1
+  UsableStyles: 01010101
   AirUses: 1
-  DashDistance: 5
-  DashSpeed: 40
+  RefreshOnGround: 1
+  SuperJumpHeight: 15
+  SuperJumpSpeedReduction: 1
+  DashDistance: 15
+  DashSpeed: 60
   GlideMaxDuration: 3
   GlideGravity: 5
-  WallrunDuration: 1.5
+  StompSpeed: 150
   GrappleableLayer:
     serializedVersion: 2
     m_Bits: 64
+  EnemyLayer:
+    serializedVersion: 2
+    m_Bits: 256
   GrappleMaxDistance: 50
   GrappleSpeed: 35
   GrappleStopDistance: 1.5
   GrappleAimRadius: 0.5
   MomentumCarryMultiplier: 1
   MomentumDrag: 2.5
-  Controller: {fileID: 6241381592490433023}
   Camera: {fileID: 0}
+  Controller: {fileID: 6241381592490433023}
   GrappleLine: {fileID: 5637316099930684905}
+  Body: {fileID: 7499971738248978354}
+  StyleColors: {fileID: 11400000, guid: 9153fc9993af87c49b2f7f7a0ff702bf, type: 2}
+  StompWave: {fileID: 1027596614144365430, guid: 9dd9b53a803e9e44cb81c6d238203021, type: 3}
+  StyleEvent: {fileID: 11400000, guid: cf9818b5277fe2f4db88bdefd2c14147, type: 2}
+  ScoreAction:
+    m_PersistentCalls:
+      m_Calls: []
+  ScoreActionPerSecond:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &7499971738248978354
 GameObject:
   m_ObjectHideFlags: 0
@@ -443,7 +467,7 @@ GameObject:
   - component: {fileID: 5332987898610350870}
   - component: {fileID: 6434463491450292975}
   - component: {fileID: 7995637258577515449}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}

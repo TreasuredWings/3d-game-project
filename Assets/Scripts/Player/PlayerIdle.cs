@@ -10,7 +10,6 @@ public class PlayerIdle : IPlayerState
     public override void StateEnter(PlayerController player)
     {
         // Do animation calls
-        //Debug.Log("PlayerIdle state entered");
     }
 
     public override void StateCheck(PlayerController player)
