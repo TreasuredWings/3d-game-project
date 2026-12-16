@@ -53,9 +53,7 @@ public class PlayerGrounded : IPlayerState
         }
         if (player.CurrentStyle == 2 && player.StyleActionPressed && player.StompCount > 0)
         {
-            // Stomp
-            player.SwitchState(new PlayerStomping());
-            return;
+            // Stomp, but it does nothing since we're on the ground
         }
         if (player.CurrentStyle == 3 && player.StyleActionPressed && player.GrappleCount > 0)
         {

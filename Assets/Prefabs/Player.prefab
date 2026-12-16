@@ -438,7 +438,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   GrappleMaxDistance: 50
-  GrappleSpeed: 35
+  GrappleSpeed: 50
   GrappleStopDistance: 1.5
   GrappleAimRadius: 0.5
   MomentumCarryMultiplier: 1

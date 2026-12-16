@@ -32,8 +32,36 @@ public class PlayerGrappling : IPlayerState
     {
         float distance = Vector3.Distance(player.transform.position, _grapplePoint);
 
-        // Release if button is let go or if we reached the target point
-        if (!player.StyleActionHeld || distance <= player.GrappleStopDistance)
+        // Allow cancelling the grapple by jumping
+        if (player.JumpActive)
+        {
+            _hasReleased = true;
+            player.SwitchState(new PlayerFalling());
+            return;
+        }
+
+        if (player.CurrentStyle == 0 && player.StyleActionHeld && player.SuperJumpCount > 0)
+        {
+            // Super jump
+            _hasReleased = true;
+            player.SwitchState(new PlayerSuperJumping());
+            return;
+        }
+        if (player.CurrentStyle == 1 && player.StyleActionPressed && player.DashCount > 0)
+        {
+            _hasReleased = true;
+            player.SwitchState(new PlayerDashing());
+            return;
+        }
+        if (player.CurrentStyle == 2 && player.StyleActionPressed && player.StompCount > 0)
+        {
+            // Stomp
+            player.SwitchState(new PlayerStomping());
+            return;
+        }
+
+        // Release if we reached the target point
+        if (distance <= player.GrappleStopDistance)
         {
             _hasReleased = true;
 

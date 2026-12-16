@@ -20,7 +20,10 @@ public class PlayerFalling : IPlayerState
         }
 
         // Reset falling speed
-        player.VerticalSpeed = 0f;
+        if (player.VerticalSpeed <= 0)
+        {
+            player.VerticalSpeed = 0f;
+        }
     }
 
     public override void StateCheck(PlayerController player)

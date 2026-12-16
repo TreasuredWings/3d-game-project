@@ -81,6 +81,9 @@ public class LevelManager : MonoBehaviour
 
         // Tell the end screen script to update itself
         _endScreen.UpdateResults(finalRank);
+
+        // Tell the game manager to unlock the next level
+        GameManager.inst.UnlockLevel(LevelNumber + 1);
     }
 
     public void EnemyKilled()
@@ -121,7 +124,7 @@ public class LevelManager : MonoBehaviour
 
     public void ReturnToLevelSelect()
     {
-        GameManager.inst.ReturnToMainMenu();
+        GameManager.inst.ReturnToLevelSelect();
     }
 
     public void PauseGame()
