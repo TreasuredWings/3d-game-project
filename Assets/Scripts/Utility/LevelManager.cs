@@ -42,8 +42,20 @@ public class LevelManager : MonoBehaviour
     public int EnemyCount {get; private set;} = 0;
     public int GemCount {get; private set;} = 0;
 
+    public float BestTime {get; private set;} = 0f;
+    public int BestTimeGrade {get; private set;} = 0;
+    public int BestScore {get; private set;} = 0;
+    public int BestScoreGrade {get; private set;} = 0;
+    public int BestFinalGrade {get; private set;} = 0;
+
     private StartScreen _startScreen;
     private EndScreen _endScreen;
+
+    private string _timeKey;
+    private string _timeGradeKey;
+    private string _scoreKey;
+    private string _scoreGradeKey;
+    private string _finalGradeKey;
 
     // Hide the start screen, unfreeze the game, start the timer
     public void BeginLevel()
@@ -78,6 +90,29 @@ public class LevelManager : MonoBehaviour
         int finalStyleRank = 4;
         if (StyleGraderRef != null) finalStyleRank = StyleGraderRef.StyleRank;
         int finalRank = (finalTimeRank + finalStyleRank) / 2;
+
+        // Compare against previous records
+        if ( (PlayerPrefs.HasKey(_timeKey) && PlayerPrefs.GetFloat(_timeKey) > TimerRef.CurrentTime) || (!PlayerPrefs.HasKey(_timeKey)) )
+        {
+            BestTime = TimerRef.CurrentTime;
+            BestTimeGrade = finalTimeRank;
+            PlayerPrefs.SetFloat(_timeKey, BestTime);
+            PlayerPrefs.SetInt(_timeGradeKey, BestTimeGrade);
+        }
+
+        if ( (PlayerPrefs.HasKey(_scoreKey) && PlayerPrefs.GetInt(_scoreKey) < StyleGraderRef.GetScoreInt()) || (!PlayerPrefs.HasKey(_scoreKey)) )
+        {
+            BestScore = StyleGraderRef.GetScoreInt();
+            BestScoreGrade = finalStyleRank;
+            PlayerPrefs.SetInt(_scoreKey, BestScore);
+            PlayerPrefs.SetInt(_scoreGradeKey, BestScoreGrade);
+        }
+
+        if ( (PlayerPrefs.HasKey(_finalGradeKey) && PlayerPrefs.GetInt(_finalGradeKey) < finalRank) || (!PlayerPrefs.HasKey(_finalGradeKey)) )
+        {
+            BestFinalGrade = finalRank;
+            PlayerPrefs.SetInt(_finalGradeKey, BestFinalGrade);
+        }
 
         // Tell the end screen script to update itself
         _endScreen.UpdateResults(finalRank);
@@ -242,8 +277,25 @@ public class LevelManager : MonoBehaviour
             if (GoalRef) GoalRef.LockGoal();
         }
 
+        // Pull the player's best times if they exist
+        bool played = false;
+        _timeKey = "Level" + LevelNumber + "Time";
+        _scoreKey = "Level" + LevelNumber + "Score";
+        _timeGradeKey = "Level" + LevelNumber + "TimeGrade";
+        _scoreGradeKey = "Level" + LevelNumber + "ScoreGrade";
+        _finalGradeKey = "Level" + LevelNumber + "FinalGrade";
+        if (PlayerPrefs.HasKey(_timeKey) && PlayerPrefs.HasKey(_scoreKey))
+        {
+            played = true;
+            BestTime = PlayerPrefs.GetFloat(_timeKey);
+            BestTimeGrade = PlayerPrefs.GetInt(_timeGradeKey);
+            BestScore = PlayerPrefs.GetInt(_scoreKey);
+            BestScoreGrade = PlayerPrefs.GetInt(_scoreGradeKey);
+            BestFinalGrade = PlayerPrefs.GetInt(_finalGradeKey);
+        }
+
         SetCanvas(0);
-        _startScreen.UpdateIntro();
+        _startScreen.UpdateIntro(played);
         Camera.LookEnabled = false;
         InputManager.inst.UnlockCursor();
         Time.timeScale = 0;

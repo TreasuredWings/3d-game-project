@@ -31,6 +31,12 @@ public class Timer : MonoBehaviour
         return ts.ToString(@"mm\:ss\.fff");
     }
 
+    public static string ConvertToTimeString(float f)
+    {
+        TimeSpan ts = TimeSpan.FromSeconds(f);
+        return ts.ToString(@"mm\:ss\.fff");
+    }
+
     void Awake()
     {
         inst = this;

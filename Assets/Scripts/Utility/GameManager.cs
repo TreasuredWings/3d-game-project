@@ -62,7 +62,6 @@ public class GameManager : MonoBehaviour
         {
             PlayerPrefs.SetInt("Progress", number);
             Debug.Log("Level " + number.ToString() + " unlocked!"); 
-            return;
         }
     }
 

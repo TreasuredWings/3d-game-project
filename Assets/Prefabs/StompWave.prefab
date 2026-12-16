@@ -127,5 +127,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a061c2476d112144a292b6d3288d666, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  MaxSize: 15
-  GrowthSpeed: 60
+  MaxSize: 20
+  GrowthSpeed: 120
