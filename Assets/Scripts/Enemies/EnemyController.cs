@@ -7,6 +7,8 @@ public class EnemyController : MonoBehaviour
     public Transform player;
     public GameObject projectilePrefab;
     public GameObject deathEffectPrefab;
+    
+    public Transform firePoint;
 
     // Adjustable enemy settings in the Inspector
     public float shootInterval = 2f;
@@ -15,11 +17,21 @@ public class EnemyController : MonoBehaviour
 
     public StyleEventSO StyleEvent;
 
+    public float stompMargin = 0.5f;
+
+    public float yawOffset = 0f;
+
     private float timer;
     private bool isDead;
 
     void Start()
     {
+        Transform found = transform.Find("FirePoint");
+        if (found != null)
+        {
+            firePoint = found;
+        }
+
         if (player == null)
         {
             player = PlayerController.inst.transform;
@@ -44,7 +56,7 @@ public class EnemyController : MonoBehaviour
 
         if (direction.sqrMagnitude > 0.001f)
         {
-            transform.rotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.LookRotation(direction) * Quaternion.Euler(0f, yawOffset, 0f);        
         }
 
         // Shoot at regular intervals
@@ -61,21 +73,33 @@ public class EnemyController : MonoBehaviour
     bool CanSeePlayer()
     {
         Vector3 origin = transform.position + Vector3.up * 0.5f;
-        Vector3 direction = player.position - origin;
+        Vector3 toPlayer = player.position - origin;
+        float distance = toPlayer.magnitude;
 
-        if (direction.magnitude > detectionRange)
-            return false;
-
-        // Solid walls and buildings block enemy vision
-        if (Physics.Raycast(origin, direction.normalized,
-            out RaycastHit hit, direction.magnitude,
-            Physics.DefaultRaycastLayers,
-            QueryTriggerInteraction.Ignore))
+        if (distance > detectionRange)
         {
+            return false;
+        }
+
+        RaycastHit[] hits = Physics.RaycastAll(origin, toPlayer.normalized, distance,
+            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+
+        foreach (RaycastHit hit in hits)
+        {
+            if (hit.collider.transform.IsChildOf(transform)) continue;
             return hit.collider.CompareTag("Player");
         }
 
         return false;
+    }
+
+    float GetTopY()
+    {
+    float top = transform.position.y;
+    foreach (Collider c in GetComponents<Collider>())
+        top = Mathf.Max(top, c.bounds.max.y);
+    return top;
     }
 
     // Spawn and launch a projectile toward the player
@@ -83,8 +107,9 @@ public class EnemyController : MonoBehaviour
     {
         if (projectilePrefab == null) return;
 
-        Vector3 spawnPosition = transform.position
-            + transform.forward * 1.5f;
+        Vector3 spawnPosition = firePoint != null
+            ? firePoint.position
+            : transform.position + transform.forward * 1.5f;
 
         Vector3 direction =
             (player.position - spawnPosition).normalized;
@@ -105,15 +130,13 @@ public class EnemyController : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         if (isDead) return;
-
         PlayerController playerController = null;
         bool directHit = false;
 
         if (other.CompareTag("Player"))
         {
             playerController = other.GetComponent<PlayerController>();
-            if ( ( playerController.transform.position.y >= transform.position.y && playerController.State is PlayerFalling )
-                || playerController.State is PlayerDashing
+            if ( ( playerController.transform.position.y >= GetTopY() - stompMargin && playerController.State is PlayerFalling )                || playerController.State is PlayerDashing
                 || playerController.State is PlayerStomping
                 || playerController.State is PlayerGrappling)
             {
