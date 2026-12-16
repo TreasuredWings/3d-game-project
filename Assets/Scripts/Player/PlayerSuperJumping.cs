@@ -25,6 +25,11 @@ public class PlayerSuperJumping : IPlayerState
         player.SuperJumpCount--;
 
         player.SignalScoreAction(ScoringActions.Ascend);
+
+        if (SoundEffectManager.inst)
+        {
+            SoundEffectManager.inst.PlaySoundClip(player.SuperJumpSfx, player.transform, 1f);
+        }
     }
 
     public override void StateCheck(PlayerController player)

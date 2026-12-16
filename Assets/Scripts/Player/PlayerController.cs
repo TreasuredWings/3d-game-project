@@ -66,6 +66,13 @@ public class PlayerController : MonoBehaviour
     public ColorSetSO StyleColors;
     public GameObject StompWave;
 
+    [Header("Audio References")]
+    public AudioClip JumpSfx;
+    public AudioClip SuperJumpSfx;
+    public AudioClip DashSfx;
+    public AudioClip StompSfx;
+    public AudioClip StompLandSfx;
+
     [Header("Events")]
     public StyleEventSO StyleEvent;
     public UnityEvent<ScoringActions> ScoreAction = new UnityEvent<ScoringActions>();

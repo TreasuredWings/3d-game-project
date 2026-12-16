@@ -293,7 +293,7 @@ LineRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2284001420706802784}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -438,7 +438,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   GrappleMaxDistance: 50
-  GrappleSpeed: 35
+  GrappleSpeed: 50
   GrappleStopDistance: 1.5
   GrappleAimRadius: 0.5
   MomentumCarryMultiplier: 1
@@ -449,6 +449,11 @@ MonoBehaviour:
   Body: {fileID: 7499971738248978354}
   StyleColors: {fileID: 11400000, guid: 9153fc9993af87c49b2f7f7a0ff702bf, type: 2}
   StompWave: {fileID: 1027596614144365430, guid: 9dd9b53a803e9e44cb81c6d238203021, type: 3}
+  JumpSfx: {fileID: 8300000, guid: 76e36b0109a755843b2ad238b6a95be6, type: 3}
+  SuperJumpSfx: {fileID: 8300000, guid: 7ed54199d3a1ee8449783376bf5ef3b1, type: 3}
+  DashSfx: {fileID: 8300000, guid: 919357b6e824ec543b9938e1ab3beb65, type: 3}
+  StompSfx: {fileID: 8300000, guid: b0698793eee0a244ebb0cdea9199297a, type: 3}
+  StompLandSfx: {fileID: 8300000, guid: 8ae74a94a28e14043b9579cab1dec231, type: 3}
   StyleEvent: {fileID: 11400000, guid: cf9818b5277fe2f4db88bdefd2c14147, type: 2}
   ScoreAction:
     m_PersistentCalls:

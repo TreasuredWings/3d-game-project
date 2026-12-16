@@ -25,6 +25,11 @@ public class PlayerDashing : IPlayerState
         player.DashCount--;
         player.Immune = true;
         player.SignalScoreAction(ScoringActions.Dash);
+
+        if (SoundEffectManager.inst)
+        {
+            SoundEffectManager.inst.PlaySoundClip(player.DashSfx, player.transform, 1f);
+        }
     }
 
     public override void StateCheck(PlayerController player)
