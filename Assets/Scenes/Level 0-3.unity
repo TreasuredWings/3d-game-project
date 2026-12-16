@@ -2444,6 +2444,22 @@ PrefabInstance:
       value: 'Fall down faster, finish the level with speed. '
       objectReference: {fileID: 0}
     - target: {fileID: 7964488268723667635, guid: b19b7278f933eb548b81716afd7b25ea, type: 3}
+      propertyPath: 'TimeRanks.Array.data[0]'
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7964488268723667635, guid: b19b7278f933eb548b81716afd7b25ea, type: 3}
+      propertyPath: 'TimeRanks.Array.data[1]'
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 7964488268723667635, guid: b19b7278f933eb548b81716afd7b25ea, type: 3}
+      propertyPath: 'TimeRanks.Array.data[2]'
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 7964488268723667635, guid: b19b7278f933eb548b81716afd7b25ea, type: 3}
+      propertyPath: 'TimeRanks.Array.data[3]'
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7964488268723667635, guid: b19b7278f933eb548b81716afd7b25ea, type: 3}
       propertyPath: 'StyleRanks.Array.data[1]'
       value: 700
       objectReference: {fileID: 0}

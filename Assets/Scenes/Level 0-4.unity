@@ -2463,6 +2463,22 @@ PrefabInstance:
         to grapple. '
       objectReference: {fileID: 0}
     - target: {fileID: 7964488268723667635, guid: b19b7278f933eb548b81716afd7b25ea, type: 3}
+      propertyPath: 'TimeRanks.Array.data[0]'
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 7964488268723667635, guid: b19b7278f933eb548b81716afd7b25ea, type: 3}
+      propertyPath: 'TimeRanks.Array.data[1]'
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 7964488268723667635, guid: b19b7278f933eb548b81716afd7b25ea, type: 3}
+      propertyPath: 'TimeRanks.Array.data[2]'
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 7964488268723667635, guid: b19b7278f933eb548b81716afd7b25ea, type: 3}
+      propertyPath: 'TimeRanks.Array.data[3]'
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 7964488268723667635, guid: b19b7278f933eb548b81716afd7b25ea, type: 3}
       propertyPath: 'StyleRanks.Array.data[1]'
       value: 700
       objectReference: {fileID: 0}
