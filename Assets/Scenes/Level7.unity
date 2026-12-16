@@ -7774,7 +7774,7 @@ PrefabInstance:
       objectReference: {fileID: 2001304455}
     - target: {fileID: 3415396215006825433, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
       propertyPath: LevelName
-      value: Glass
+      value: GLASS
       objectReference: {fileID: 0}
     - target: {fileID: 3415396215006825433, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
       propertyPath: LevelNumber

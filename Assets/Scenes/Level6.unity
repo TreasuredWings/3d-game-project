@@ -512,7 +512,7 @@ PrefabInstance:
       objectReference: {fileID: 2060298968}
     - target: {fileID: 3415396215006825433, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
       propertyPath: LevelName
-      value: Technical
+      value: TECHNICAL
       objectReference: {fileID: 0}
     - target: {fileID: 3415396215006825433, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
       propertyPath: LevelNumber

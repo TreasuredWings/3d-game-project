@@ -6,6 +6,7 @@ public class RetractablePlatform : MonoBehaviour
     public Vector3 slideOffset = new Vector3(0f, 0f, 0f); // Direction & distance into tower
     public float speed = 2f;
     public float pauseDuration = 1.5f;
+    public float startDelay = 0f;
 
     private Vector3 extendedPos;
     private Vector3 retractedPos;
@@ -17,6 +18,7 @@ public class RetractablePlatform : MonoBehaviour
         extendedPos = transform.localPosition;
         retractedPos = extendedPos + slideOffset;
         targetPos = retractedPos;
+        waitTimer = startDelay;
     }
 
     void Update()

@@ -3123,7 +3123,7 @@ PrefabInstance:
       objectReference: {fileID: 1440158411}
     - target: {fileID: 3415396215006825433, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
       propertyPath: LevelName
-      value: Airtime
+      value: AIRTIME
       objectReference: {fileID: 0}
     - target: {fileID: 3415396215006825433, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
       propertyPath: LevelNumber

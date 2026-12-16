@@ -19,9 +19,11 @@ public class PlayerGrappling : IPlayerState
         player.VerticalSpeed = 0f;
         player.LaunchVelocity = Vector3.zero;
         player.GrappleCount--;
+        player.Immune = true;
         
         if (player.GrappleLine != null)
         {
+            player.GrappleLine.enabled = true;
             player.GrappleLine.positionCount = 2;
         }
 
@@ -92,6 +94,7 @@ public class PlayerGrappling : IPlayerState
         if (player.GrappleLine != null)
         {
             player.GrappleLine.positionCount = 0;
+            player.GrappleLine.enabled = true;
         }
 
         if (_hasReleased)
@@ -99,5 +102,7 @@ public class PlayerGrappling : IPlayerState
             player.LaunchVelocity = _currentGrappleDir * player.GrappleSpeed * player.MomentumCarryMultiplier;
             //player.VerticalSpeed = _currentGrappleDir.y * player.GrappleSpeed * player.MomentumCarryMultiplier;
         }
+
+        player.Immune = false;
     }
 }

@@ -23,6 +23,11 @@ public class PlayerJumping : IPlayerState
         player.VerticalSpeed = Mathf.Sqrt(player.JumpHeight * 2f * player.RisingGravity);
 
         player.SignalScoreAction(ScoringActions.Jump);
+        
+        if (SoundEffectManager.inst)
+        {
+            SoundEffectManager.inst.PlaySoundClip(player.JumpSfx, player.transform, 1f);
+        }
     }
 
     public override void StateCheck(PlayerController player)

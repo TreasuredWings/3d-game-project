@@ -16,6 +16,11 @@ public class PlayerStomping : IPlayerState
         player.CurrentSpeed = 0f;
         player.Immune = true;
         player.SignalScoreAction(ScoringActions.Stomp);
+        
+        if (SoundEffectManager.inst)
+        {
+            SoundEffectManager.inst.PlaySoundClip(player.StompSfx, player.transform, 1f);
+        }
     }
 
     public override void StateCheck(PlayerController player)
@@ -45,6 +50,10 @@ public class PlayerStomping : IPlayerState
         if (_landed)
         {
             player.SpawnObject(player.StompWave);
+            if (SoundEffectManager.inst)
+            {
+                SoundEffectManager.inst.PlaySoundClip(player.StompLandSfx, player.transform, 1f);
+            }
         }
     }
 }
