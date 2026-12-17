@@ -46,6 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   NumberOfLevels: 10
   LevelPrefix: Level
+  Mixer: {fileID: 0}
   MainMenuSceneName: MainMenuScene
-  EndOfGameSceneName: CompletedScene
+  EndOfGameSceneName: MainMenuScene
   CurrentLevel: 0
