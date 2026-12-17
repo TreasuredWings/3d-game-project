@@ -62,6 +62,7 @@ public class PlayerController : MonoBehaviour
     public Transform Camera;
     public CharacterController Controller;
     public LineRenderer GrappleLine;
+    public TrailRenderer Trail;
     public GameObject Body;
     public ColorSetSO StyleColors;
     public GameObject StompWave;
@@ -187,6 +188,7 @@ public class PlayerController : MonoBehaviour
         if (newStyle != -1 && newStyle < UsableStyles.Length && UsableStyles[newStyle])
         {
             CurrentStyle = newStyle;
+            Trail.sharedMaterial.color = StyleColors.Color[newStyle + 1];
         }
 
         // Style action input
@@ -273,6 +275,7 @@ public class PlayerController : MonoBehaviour
             if (UsableStyles[i])
             {
                 CurrentStyle = i;
+                Trail.sharedMaterial.color = StyleColors.Color[CurrentStyle + 1];
                 break;
             }
         }

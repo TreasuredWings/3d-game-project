@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 
 public enum GameState {Menu, LevelSelect, Game};
@@ -10,6 +11,7 @@ public class GameManager : MonoBehaviour
     [Header("Static Game Data")]
     public int NumberOfLevels = 10;
     public string LevelPrefix = "Level";
+    public AudioMixer Mixer;
 
     [Header("Scene Names")]
     public string MainMenuSceneName = "MainMenuScene";
@@ -19,6 +21,10 @@ public class GameManager : MonoBehaviour
     public int CurrentLevel = 0;
 
     public GameState State {get; set;} = GameState.Menu;
+
+    // Hidden publics
+    // Player options
+    
 
     public void LoadNextLevel()
     {
@@ -84,6 +90,24 @@ public class GameManager : MonoBehaviour
         Application.Quit();
     }
 
+    // Options functions
+
+    public void SetMasterVolume(float value)
+    {
+        
+        Mixer.SetFloat("MasterVolume", Mathf.Log10(value) * 20f);
+    }
+
+    public void SetMusicVolume(float value)
+    {
+        Mixer.SetFloat("MusicVolume", Mathf.Log10(value) * 20f);
+    }
+
+    public void SetSoundEffectsVolume(float value)
+    {
+        Mixer.SetFloat("SoundEffectsVolume", Mathf.Log10(value) * 20f);
+    }
+
     // Ensure that there is only one GameManager at a time.
     // If a GameManager attempts to awaken while another GameManager already
     // exists, that GameManager will delete itself.
@@ -97,5 +121,33 @@ public class GameManager : MonoBehaviour
 
         inst = this;
         DontDestroyOnLoad(gameObject);
+
+        InitializeOptions();
+    }
+
+    public void InitializeOptions()
+    {
+        if (PlayerPrefs.HasKey("MasterVolume"))
+        {
+            float value = PlayerPrefs.GetFloat("MasterVolume");
+            Mixer.SetFloat("MasterVolume", Mathf.Log10(value) * 20f);
+        }
+
+        if (PlayerPrefs.HasKey("MusicVolume"))
+        {
+            float value = PlayerPrefs.GetFloat("MusicVolume");
+            Mixer.SetFloat("MusicVolume", Mathf.Log10(value) * 20f);
+        }
+
+        if (PlayerPrefs.HasKey("SoundEffectsVolume"))
+        {
+            float value = PlayerPrefs.GetFloat("SoundEffectsVolume");
+            Mixer.SetFloat("SoundEffectsVolume", Mathf.Log10(value) * 20f);
+        }
+
+        if (!PlayerPrefs.HasKey("LookSensitivity"))
+        {
+            PlayerPrefs.SetFloat("LookSensitivity", 400f);
+        }
     }
 }

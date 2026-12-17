@@ -48,6 +48,8 @@ MonoBehaviour:
   LevelNumber: 1
   LevelName: Default
   LevelDescription: This is a default level description. Good luck!
+  KillAllEnemies: 0
+  CollectAllGems: 0
   TimeRanks:
   - 30
   - 20
@@ -58,6 +60,7 @@ MonoBehaviour:
   EnableGroundRefresh: 1
   Player: {fileID: 0}
   Camera: {fileID: 0}
+  GoalRef: {fileID: 0}
   TimerRef: {fileID: 0}
   StyleGraderRef: {fileID: 0}
   StartCanvasObj: {fileID: 0}
@@ -65,3 +68,4 @@ MonoBehaviour:
   EndCanvasObj: {fileID: 0}
   PauseCanvasObj: {fileID: 0}
   DeadCanvasObj: {fileID: 0}
+  Victory: {fileID: 8300000, guid: 459121d874f43a0429438e3e600ac3c0, type: 3}

@@ -43,6 +43,10 @@ public class CameraController : MonoBehaviour
     void Start()
     {
         _lookAngle = Vector3.zero;
+        if (PlayerPrefs.HasKey("LookSensitivity"))
+        {
+            lookSensitivity = PlayerPrefs.GetFloat("LookSensitivity");
+        }
     }
 
     // Update is called once per frame

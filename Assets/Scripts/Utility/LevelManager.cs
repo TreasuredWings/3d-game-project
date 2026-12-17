@@ -37,6 +37,7 @@ public class LevelManager : MonoBehaviour
     public GameObject EndCanvasObj;
     public GameObject PauseCanvasObj;
     public GameObject DeadCanvasObj;
+    public AudioClip Victory;
 
     // Hidden publics
     public int EnemyCount {get; private set;} = 0;
@@ -119,6 +120,11 @@ public class LevelManager : MonoBehaviour
 
         // Tell the game manager to unlock the next level
         GameManager.inst.UnlockLevel(LevelNumber + 1);
+
+        if (SoundEffectManager.inst)
+        {
+            SoundEffectManager.inst.PlaySoundClip(Victory, transform, 1f);
+        }
     }
 
     public void EnemyKilled()

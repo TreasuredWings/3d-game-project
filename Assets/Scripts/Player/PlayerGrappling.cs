@@ -28,6 +28,11 @@ public class PlayerGrappling : IPlayerState
         }
 
         player.SignalScoreAction(ScoringActions.Grapple);
+
+        if (SoundEffectManager.inst)
+        {
+            SoundEffectManager.inst.PlaySoundClip(player.JumpSfx, player.transform, 1f);
+        }
     }
 
     public override void StateCheck(PlayerController player)

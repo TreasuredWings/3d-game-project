@@ -455,6 +455,7 @@ MonoBehaviour:
   Camera: {fileID: 0}
   Controller: {fileID: 6241381592490433023}
   GrappleLine: {fileID: 5637316099930684905}
+  Trail: {fileID: 2078749403087576845}
   Body: {fileID: 7499971738248978354}
   StyleColors: {fileID: 11400000, guid: 9153fc9993af87c49b2f7f7a0ff702bf, type: 2}
   StompWave: {fileID: 1027596614144365430, guid: 9dd9b53a803e9e44cb81c6d238203021, type: 3}
