@@ -226,7 +226,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 35555209601527092, guid: 7066518d87d4310438a83451a5b1ad0f, type: 3}
       propertyPath: AssignedName
-      value: RUSH
+      value: MOMENTUM
       objectReference: {fileID: 0}
     - target: {fileID: 35555209601527092, guid: 7066518d87d4310438a83451a5b1ad0f, type: 3}
       propertyPath: AssignedLevel
@@ -897,7 +897,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 35555209601527092, guid: 7066518d87d4310438a83451a5b1ad0f, type: 3}
       propertyPath: AssignedName
-      value: GRAPPLE
+      value: SWING
       objectReference: {fileID: 0}
     - target: {fileID: 35555209601527092, guid: 7066518d87d4310438a83451a5b1ad0f, type: 3}
       propertyPath: AssignedLevel
@@ -1391,7 +1391,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 35555209601527092, guid: 7066518d87d4310438a83451a5b1ad0f, type: 3}
       propertyPath: AssignedName
-      value: STOMP
+      value: FREEFALL
       objectReference: {fileID: 0}
     - target: {fileID: 35555209601527092, guid: 7066518d87d4310438a83451a5b1ad0f, type: 3}
       propertyPath: AssignedLevel
