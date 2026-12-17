@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 6b87f6696c872b4429e8a90eac8443b4, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -829,6 +829,34 @@ PrefabInstance:
     - target: {fileID: 3415396215006825433, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
       propertyPath: 'EnabledStyles.Array.data[3]'
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8504983493032566806, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 44.74331
+      objectReference: {fileID: 0}
+    - target: {fileID: 8504983493032566806, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 298.64838
+      objectReference: {fileID: 0}
+    - target: {fileID: 8504983493032566806, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -46.57254
+      objectReference: {fileID: 0}
+    - target: {fileID: 8504983493032566806, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.01190455
+      objectReference: {fileID: 0}
+    - target: {fileID: 8504983493032566806, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.008719814
+      objectReference: {fileID: 0}
+    - target: {fileID: 8504983493032566806, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.8067169
+      objectReference: {fileID: 0}
+    - target: {fileID: 8504983493032566806, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.5907539
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
