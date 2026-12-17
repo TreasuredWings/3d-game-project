@@ -73,6 +73,7 @@ public class PlayerController : MonoBehaviour
     public AudioClip DashSfx;
     public AudioClip StompSfx;
     public AudioClip StompLandSfx;
+    public Animator ModelAnimator;
 
     [Header("Events")]
     public StyleEventSO StyleEvent;
@@ -127,6 +128,18 @@ public class PlayerController : MonoBehaviour
         _state = newState;
         _subState = null;
         _state.StateEnter(this);
+
+        if (ModelAnimator != null)
+    {
+        if (newState is PlayerDashing)
+            ModelAnimator.SetTrigger("Dash");
+        else if (newState is PlayerGrappling)
+            ModelAnimator.SetTrigger("Grapple");
+        else if (newState is PlayerSuperJumping)
+            ModelAnimator.SetTrigger("Jump");
+        else if (newState is PlayerJumping && !(_lastState is PlayerGrappling))
+            ModelAnimator.SetTrigger("Jump");
+    }
     }
 
     public void SwitchSubState(IPlayerState newSubState)
@@ -198,6 +211,10 @@ public class PlayerController : MonoBehaviour
 
     public void ApplyMoves()
     {
+        if (ModelAnimator != null)
+        {
+            ModelAnimator.SetBool("IsWalking", MoveInputActive && Controller.isGrounded && State is PlayerGrounded);
+        }
         if (HorizontalMovement != Vector3.zero)
         {
             transform.forward = HorizontalMovement;
