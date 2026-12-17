@@ -67,6 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "3d-game-project.slnx",
     "dotnet.enableWorkspaceBasedDevelopment": false
 }
