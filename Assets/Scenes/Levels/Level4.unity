@@ -757,19 +757,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3415396215006825433, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
       propertyPath: 'TimeRanks.Array.data[0]'
-      value: 40
-      objectReference: {fileID: 0}
-    - target: {fileID: 3415396215006825433, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
-      propertyPath: 'TimeRanks.Array.data[1]'
       value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 3415396215006825433, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
-      propertyPath: 'TimeRanks.Array.data[2]'
+      propertyPath: 'TimeRanks.Array.data[1]'
       value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 3415396215006825433, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
-      propertyPath: 'TimeRanks.Array.data[3]'
+      propertyPath: 'TimeRanks.Array.data[2]'
       value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3415396215006825433, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
+      propertyPath: 'TimeRanks.Array.data[3]'
+      value: 20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
