@@ -2601,6 +2601,18 @@ PrefabInstance:
       propertyPath: 'TimeRanks.Array.data[3]'
       value: 16
       objectReference: {fileID: 0}
+    - target: {fileID: 6590243213438228780, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7774004360303922289, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7778554637117194551, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8504983493032566806, guid: ccd96e81c256ba3b2967668c6cce0910, type: 3}
       propertyPath: m_LocalPosition.x
       value: -7.7153234
